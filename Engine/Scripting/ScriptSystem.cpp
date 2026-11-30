@@ -15,6 +15,8 @@
 #include "Engine/Scripting/Exports/ScriptBridgeTypes.h"
 #include "ScriptFieldSerializer.h"
 
+#include "Engine/Editor/ModalManager.h"
+
 extern "C" void __stdcall OnScriptClassRegistered(const ScriptClassDesc* desc)
 {
 	ClassMeta meta;
@@ -133,8 +135,26 @@ void ScriptSystem::Initialize()
 	s_scriptWatcher->Start(
 		settings.scriptWatchDirectory,
 		commands,
+		[]() { // ビルド開始時の処理
+			// モーダルを表示
+			CurryEngine::Editor::ModalData modalData;
+
+			modalData.title = "Reloading Scripts";
+			modalData.drawContent = []() -> bool {
+				if (s_scriptWatcher->IsBuildInProgress())
+				{
+					// ビルド待ちのメッセージを表示
+					ImGui::Text(reinterpret_cast<const char*>(u8"スクリプトをビルド中..."));
+					return true; // モーダルを閉じない
+				}
+				return false; // モーダルを閉じる
+				};
+			// モーダルを開く
+			CurryEngine::Editor::ModalManager::Instance().OpenModal(modalData);
+
+		},
 		[]() {
-			s_reloadPending.store(true); // Apply on the main thread after the scene update.
+			s_reloadPending.store(true); // リロード待ちフラグを立てる
 		}
 	);
 	s_scriptWatcher->RequestBuild(); // 起動時に一度ビルドを要求して最新のスクリプトを読み込む  
@@ -179,8 +199,8 @@ void ScriptSystem::Reload()
 		return;
 	}
 
+	// 現在のシーンに存在する全ての ScriptComponent に対して、OnPreScriptReload() を呼び出す
 	auto* scene = SceneManager::GetCurrentScene();
-
 	if (scene)
 	{
 		for (auto& object : scene->GetAllSceneObjects())

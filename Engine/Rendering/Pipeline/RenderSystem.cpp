@@ -32,6 +32,9 @@
 #include "Engine/EditorAssistant/AIClient.h"
 #include "Engine/EditorAssistant/AIChatWindow.h"
 
+#include "Engine/Editor/ModalManager.h"
+
+
 void RenderSystem::Initialize(Time* time)
 {
 	// シーンビューの描画パイプラインを作成して初期化
@@ -236,7 +239,7 @@ void RenderSystem::Render()
 #ifdef USE_IMGUI
     // ImGui描画
     {
-		ZoneScopedN("RenderSystem::DrawGUI");
+		ZoneScopedN("SceneManager::DrawGUI");
         SceneManager::DrawGUI(&sceneContext, &gameContext);
     }
 
@@ -248,44 +251,44 @@ void RenderSystem::Render()
 
 	// インポート設定ウィンドウのGUI描画
     {
-		ZoneScopedN("RenderSystem::DrawImportSettingsGUI");
+		ZoneScopedN("DrawImportSettingsGUI");
         CurryEngine::Resources::ImportSettingsWindow::DrawGUI(&previewContext);
     }
 
 	// ImGuiデバッグログウィンドウの表示
     {
-		ZoneScopedN("RenderSystem::ShowDebugLogWindow");
+		ZoneScopedN("ImGui::ShowDebugLogWindow");
         ImGui::ShowDebugLogWindow();
     }
 
     // ImGuiTheme描画
     {
-		ZoneScopedN("RenderSystem::DrawImGuiTheme");
+		ZoneScopedN("DrawImGuiTheme");
         ImGuiTheme::DrawGUI();
     }
 
     //エフェクトエディタGUI描画
     {
-		ZoneScopedN("RenderSystem::DrawEffectEditorGUI");
+		ZoneScopedN("DrawEffectEditorGUI");
         EffectEditor::DrawGUI(&effectPreviewContext);
     }
 
     // アニメーションエディタGUI描画
     {
-        ZoneScopedN("RenderSystem::DrawAnimationEditorGUI");
+        ZoneScopedN("DrawAnimationEditorGUI");
         if (AnimationEditor::IsOpen()) AnimationEditor::DrawGUI(&animationPreviewContext);
         if (AnimatorControllerEditor::IsOpen()) AnimatorControllerEditor::DrawGUI(&animationPreviewContext);
     }
 
     //物理エンジンデバッグ描画
     {
-		ZoneScopedN("RenderSystem::DrawPhysicsDebugGUI");
+		ZoneScopedN("DrawPhysicsDebugGUI");
         Physics::DrawGUI();
     }
 
     //レイヤー設定GUI描画
     {
-		ZoneScopedN("RenderSystem::DrawLayerSettingsGUI");
+		ZoneScopedN("DrawLayerSettingsGUI");
         LayerManager::Get().DrawLayerSettingsGUI();
     }
 
@@ -297,6 +300,12 @@ void RenderSystem::Render()
         static bool showAIChat = true;
 
         aiChat.Draw(showAIChat);
+    }
+
+    // モーダルウィンドウ描画
+    {
+		ZoneScopedN("DrawModalWindows");
+        CurryEngine::Editor::ModalManager::Instance().DrawModals();
     }
 
     // Undo/Redoテスト用 (確認が終わったら別場所に移す)

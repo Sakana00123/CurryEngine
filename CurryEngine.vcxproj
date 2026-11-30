@@ -172,6 +172,7 @@ popd</Command>
     <ClCompile Include="Engine\EditorAssistant\GatewayProtocol.cpp" />
     <ClCompile Include="Engine\EditorAssistant\GatewayTcpClient.cpp" />
     <ClCompile Include="Engine\Editor\InputSettingsWindow.cpp" />
+    <ClCompile Include="Engine\Editor\ModalManager.cpp" />
     <ClCompile Include="Engine\Effects\EffekseerEffectComponent.cpp" />
     <ClCompile Include="Engine\Effects\EffekseerEffectManager.cpp" />
     <ClCompile Include="Engine\Resources\AnimatorControllerBuilder.cpp" />
@@ -694,6 +695,7 @@ popd</Command>
     <ClInclude Include="Engine\EditorAssistant\GatewayProtocol.h" />
     <ClInclude Include="Engine\EditorAssistant\GatewayTcpClient.h" />
     <ClInclude Include="Engine\Editor\InputSettingsWindow.h" />
+    <ClInclude Include="Engine\Editor\ModalManager.h" />
     <ClInclude Include="Engine\Effects\EffekseerEffectComponent.h" />
     <ClInclude Include="Engine\Effects\EffekseerEffectManager.h" />
     <ClInclude Include="Engine\Rendering\Pipeline\RenderDebug.h" />

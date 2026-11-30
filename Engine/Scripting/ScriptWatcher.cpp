@@ -11,6 +11,7 @@
 bool ScriptWatcher::Start(
 	const fs::path& watchDir,
 	const std::vector<BuildCommand>& buildCommands,
+	BuildStartCallback onBuildStart,
 	ReloadCallback onReloaded)
 {
 	if (m_running) {
@@ -19,6 +20,7 @@ bool ScriptWatcher::Start(
 	}
 	m_watchDir = watchDir;
 	m_buildCommands = buildCommands;
+	m_onBuildStart = onBuildStart;
 	m_onReloaded = onReloaded;
 	m_running = true;
 	m_watchThread = std::thread(&ScriptWatcher::WatchLoop, this);
@@ -34,6 +36,21 @@ void ScriptWatcher::Stop()
 	if (m_buildThread.joinable()) m_buildThread.join();
 	if (m_watchThread.joinable()) m_watchThread.join();
 	LOG_INFO("[ScriptWatcher] Stopped.");
+}
+
+void ScriptWatcher::RequestBuild()
+{
+	if (!m_running) return;
+	m_pendingBuild = true;
+	m_buildCv.notify_one(); // ビルドスレッドが待機している可能性があるので通知して起こす
+
+	// ビルド中フラグを立てる
+	m_buildInProgress = true;
+
+	//　ビルド要求が来たので、ビルド開始コールバックを呼び出す
+	if (m_onBuildStart) {
+		m_onBuildStart();
+	}
 }
 
 void ScriptWatcher::WatchLoop()
@@ -182,6 +199,10 @@ void ScriptWatcher::BuildLoop()
 
 		// ビルド成功時はスクリプトをリロード
 		//LOG_INFO(u8"[ScriptWatcher] ビルド成功。スクリプトをリロードします。");
+
+		// ビルド中フラグを下ろす
+		m_buildInProgress.store(false);
+		// スクリプトリロードのコールバックを呼び出す
 		if (m_running) m_onReloaded();
 	}
 }

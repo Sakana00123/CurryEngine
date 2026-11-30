@@ -141,7 +141,7 @@ public:
 private:
 	// スクリプトホストのインスタンスへのポインタ
 	static inline ScriptHost* s_scriptHost = nullptr;
-	static inline std::atomic_bool s_reloadPending{false};
+	static inline std::atomic_bool s_reloadPending{ false }; // リロード要求があるかどうかのフラグ
 
 	static inline ScriptWatcher* s_scriptWatcher = nullptr; // スクリプトファイルの監視とリロードを担当するインスタンス
 
