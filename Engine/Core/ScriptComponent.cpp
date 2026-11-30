@@ -691,4 +691,8 @@ void ScriptComponent::OnScriptReload()
     uint64_t componentId = GetId().Value();
 	m_gcHandle = ScriptSystem::HotSwapScript(m_gcHandle, ownerId, componentId);
 	OnPostScriptReload(); // ホットスワップ後にフィールドの値を再適用
+    
+	// Awake と Start を再度呼び出す
+    ScriptSystem::AwakeScript(m_gcHandle);
+	ScriptSystem::StartScript(m_gcHandle);
 }
