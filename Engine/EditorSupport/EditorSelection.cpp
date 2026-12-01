@@ -161,10 +161,32 @@ bool EditorSelection::IsSelected(const GameObject* object) const
 bool EditorSelection::IsEmpty() const
 {
 	if (m_isLocked) {
-		// ロックされている場合は、ロックされた選択状態が空かどうかを返す
-		return m_lockedSelected.empty();
+		// ロックされている場合は、ロックされた選択状態が空またはすべてのオブジェクトが破棄されている場合に true を返す
+		if (m_lockedSelected.empty()) {
+			return true;
+		}
+		bool expired = true;
+		for (const auto& weakObj : m_lockedSelected) {
+			if (!weakObj.expired()) {
+				expired = false;
+				break;
+			}
+		}
+		return expired;
 	}
-	return m_selected.empty();
+
+	// ロックされていない場合は、現在の選択状態が空またはすべてのオブジェクトが破棄されている場合に true を返す
+	if (m_selected.empty()) {
+		return true;
+	}
+	bool expired = true;
+	for (const auto& obj : m_selected) {
+		if (obj) {
+			expired = false;
+			break;
+		}
+	}
+	return expired;
 }
 
 int EditorSelection::Count() const
