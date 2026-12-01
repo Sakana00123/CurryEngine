@@ -296,7 +296,7 @@ void RenderSystem::Render()
     {
 		ZoneScopedN("RenderSystem::DrawAIChatWindow");
 
-		static CurryEngine::EditorAssistant::AIChatWindow aiChat(CurryEngine::EditorAssistant::AIChatWindow::Mode::Chat);
+		static CurryEngine::EditorAssistant::AIChatWindow aiChat(CurryEngine::EditorAssistant::AIChatWindow::Mode::Agent);
         static bool showAIChat = true;
 
         aiChat.Draw(showAIChat);

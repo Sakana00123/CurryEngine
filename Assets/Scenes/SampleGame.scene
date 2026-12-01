@@ -1,7 +1,7 @@
 {
     "editorCamera": {
         "aspect": 1.7777777910232544,
-        "distance": 13.000004768371582,
+        "distance": 15.300007820129395,
         "farZ": 1000.0,
         "fieldOfView": 60.0,
         "maxAngleX": 70.0,
@@ -10,16 +10,16 @@
         "minDistance": 0.10000000149011612,
         "nearZ": 0.10000000149011612,
         "position": [
-            -2.596630573272705,
-            -2.8848626613616943,
-            -4.5304155349731445
+            -2.648519277572632,
+            -3.7212343215942383,
+            -4.46321964263916
         ],
         "rotateSpeed": 3.0,
         "rotation": [
-            0.050948504358530045,
-            -0.949004054069519,
-            0.22483356297016144,
-            0.21504783630371094
+            0.11695776879787445,
+            -0.8786317110061646,
+            0.27707043290138245,
+            0.3708897829055786
         ],
         "speed": 3.0
     },
@@ -70,7 +70,6 @@
                     "type": "CameraComponent"
                 },
                 {
-                    "distance": 25.0,
                     "enabledSelf": true,
                     "followSpeed": 10.0,
                     "id": "6347470475110447860",
@@ -88,7 +87,6 @@
                     "name": "ThirdPersonCameraController",
                     "priority": 2000,
                     "rotationSpeed": 10.0,
-                    "targetDistance": 25.0,
                     "targetTransformId": "7930224090107038306",
                     "type": "ThirdPersonCameraController",
                     "useSmoothMovement": false,
@@ -459,7 +457,7 @@
                     "name": "Transform",
                     "position": [
                         -25.799999237060547,
-                        6.999999523162842,
+                        5.0,
                         -13.60000228881836
                     ],
                     "priority": 0,
@@ -1388,7 +1386,7 @@
                     "position": [
                         1.7820029258728027,
                         0.5,
-                        -5.335002899169922
+                        -3.5350027084350586
                     ],
                     "priority": 0,
                     "rotation": [
@@ -2135,7 +2133,7 @@
             "version": 1
         },
         {
-            "activeSelf": true,
+            "activeSelf": false,
             "components": [
                 {
                     "coordinateSystem": 0,
@@ -2149,7 +2147,7 @@
                     "name": "Transform",
                     "position": [
                         0.0,
-                        0.0,
+                        -5.0,
                         0.0
                     ],
                     "priority": 0,
