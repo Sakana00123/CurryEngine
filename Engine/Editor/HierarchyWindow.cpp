@@ -375,7 +375,7 @@ namespace CurryEngine
 				DrawNodeTree(object.get());
 			}
 
-			// リスト末尾の番兵DropZone
+			// リスト末尾のDropZone
 			// ドロップ先として「最後のルートオブジェクト」を使う
 			{
 				GameObject* lastRoot = nullptr;
@@ -407,7 +407,8 @@ namespace CurryEngine
 					if (drop.reorder)
 					{
 						if (obj->GetParent() != drop.target->GetParent())
-							obj->SetParent(drop.target->GetParent());
+							if (!obj->SetParent(drop.target->GetParent()))
+								continue; // 親子関係の構築に失敗した場合は並び替え処理をスキップ
 
 						auto itObj = std::find_if(objects.begin(), objects.end(),
 							[&](const auto& o) { return o.get() == obj; });
@@ -432,22 +433,9 @@ namespace CurryEngine
 					}
 					else
 					{
-						// ドロップ先がドロップ元の子であるかどうかを確認するために、ドロップ先の親をたどっていく
-						bool isChild = false;
-						GameObject* parent = drop.target;
-						while (parent)
-						{
-							if (parent == obj)
-							{
-								isChild = true;
-								break;
-							}
-							parent = parent->GetParent();
-						}
-						// ドロップ先がドロップ元の子でない場合のみ親子関係を構築する
-						if (!isChild) {
-							obj->SetParent(drop.target); // 親子関係構築
-						}
+						// 親子関係構築
+						if (!obj->SetParent(drop.target))
+							continue; // 親子関係の構築に失敗した場合はスキップ
 					}
 				}
 				m_pendingDrop.reset();

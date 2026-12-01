@@ -295,8 +295,19 @@ public:
         }
     }
 
-    /** @brief 親オブジェクト設定。*/
-    void SetParent(GameObject* newParent);
+    /**
+     * @brief 親ゲームオブジェクトを設定します。
+     * @param newParent 新しい親ゲームオブジェクト。`nullptr` の場合はルートに設定されます。
+     * @return 設定が成功した場合は `true`、失敗した場合は `false`。
+	 */
+    bool SetParent(GameObject* newParent);
+
+    /**
+     * @brief 指定のゲームオブジェクトが自身の子孫であるかを判定します。
+     * @param potentialParent 判定対象のゲームオブジェクト。
+	 * @return 子孫である場合は `true`、そうでない場合は `false`。
+	 */
+	bool IsChildOf(GameObject* potentialParent) const;
 
 	/** @brief 型名を取得します。*/
 	std::string GetTypeName() const override { return "GameObject"; }

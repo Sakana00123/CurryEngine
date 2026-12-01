@@ -80,7 +80,16 @@ std::string GameObject::MakeUniqueName(const std::string& name) {
 	return result;
 }
 
-void GameObject::SetParent(GameObject* newParent) {
+bool GameObject::SetParent(GameObject* newParent) {
+    if (newParent == this) {
+        // 自分自身を親に設定しようとした場合は無視する
+        return false;
+	}
+    if (newParent && newParent->IsChildOf(this)) {
+        // 自分の子孫を親に設定しようとした場合は無視する
+        return false;
+	}
+
     if (parent) { //すでに親が設定されていたら、その親の子から自身を削除
         auto& children = parent->children;
         children.erase(std::remove(children.begin(), children.end(), this), children.end());
@@ -97,6 +106,18 @@ void GameObject::SetParent(GameObject* newParent) {
 
 	// 階層構造の変更に伴い、アクティブ状態を更新する
 	this->RefreshActiveInHierarchy();
+	return true;
+}
+
+bool GameObject::IsChildOf(GameObject* potentialParent) const {
+    GameObject* current = parent;
+    while (current) {
+        if (current == potentialParent) {
+            return true;
+        }
+        current = current->parent;
+    }
+    return false;
 }
 
 void GameObject::BeginFrame()
