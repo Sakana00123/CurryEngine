@@ -463,7 +463,12 @@ inline static void DrawInspectorProperties(EditorSelection* selection)
 
             // 右クリックメニュー
             if (ImGui::BeginPopupContextItem("component_context_menu", ImGuiPopupFlags_MouseButtonRight)) {
-                if (ImGui::MenuItem("Remove")) {
+				bool canRemove = true;
+                if (primaryComp->GetTypeName() == "Transform") {
+                    canRemove = false; // Transformは削除できない
+				}
+
+                if (ImGui::MenuItem("Remove", NULL, false, canRemove)) {
                     applyToSelectedObjects([primaryComp](GameObject* obj)
                         {
                             if (auto comp = obj->GetComponentByTypeName(primaryComp->GetTypeName())) {
