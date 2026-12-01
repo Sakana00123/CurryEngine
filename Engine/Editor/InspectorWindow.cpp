@@ -356,10 +356,12 @@ inline static void DrawDropTarget(ImVec2 cursorPos, GameObject* inspectorNode, s
 
 inline static void DrawInspectorHeader(EditorSelection* selection, ObjectManager* objectManager)
 {
-    if (selection && !selection->IsEmpty())
+    if (selection && (objectManager->IsInspectorLocked() || !selection->IsEmpty()))
     {
         //Inspectorロック
         DrawInspectorLockCheckbox(objectManager);
+        const auto primary = selection->GetPrimary();
+        if (!primary) return;
         ImGui::SameLine();
         // layerを変更するドロップダウン
         DrawLayerComboBox(selection);

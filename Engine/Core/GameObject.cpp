@@ -13,14 +13,18 @@
 
 
 GameObject::~GameObject() {
+    if (parent) {
+        std::erase(parent->children, this);
+        parent = nullptr;
+    }
     for (auto child : children) {
         child->parent = nullptr;
     }
+    children.clear();
 	if (_components.size() > 0)
     {
         OnDestroy();
     }
-    SetParent(nullptr);
 }
 
 void GameObject::Create(const std::string& name) {
@@ -338,6 +342,7 @@ void GameObject::OnDestroy() {
         }
     }
 	// 破棄後にコンポーネントリストをクリア
+	transform = nullptr;
 	_components.clear();
 }
 //すべてのコンポーネントのインスペクタ描画

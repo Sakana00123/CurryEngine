@@ -262,11 +262,10 @@ std::shared_ptr<GameObject> EditorSelection::GetPrimarySelected() const
 
 std::shared_ptr<GameObject> EditorSelection::GetPrimaryLocked() const
 {
-	if (m_lockedSelected.empty()) {
-		return nullptr;
-	}
-	if (auto obj = m_lockedSelected.back().lock()) {
-		return obj;
+	for (auto it = m_lockedSelected.rbegin(); it != m_lockedSelected.rend(); ++it) {
+		if (auto obj = it->lock()) {
+			return obj;
+		}
 	}
 	return nullptr;
 }

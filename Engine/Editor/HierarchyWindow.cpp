@@ -12,6 +12,7 @@
 
 #include "Engine/Scenes/SceneManager.h"
 #include "Engine/Editor/AssetBrowser.h"
+#include "Engine/Editor/Console.h"
 #include <Engine\Factory\GameObjectFactory.h>
 #include "Dialog.h"
 #include "EditorGUI.h"
@@ -203,7 +204,7 @@ namespace CurryEngine
 					ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0.5f, 0.5f, 0.5f, 1.0f));
 					ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0.3f, 0.3f, 0.3f, 1.0f));
 					// ノードを描画。開いているかどうかを返す
-					bool opened = ImGui::TreeNodeEx(object, nodeFlags, object->GetName().c_str());
+					bool opened = ImGui::TreeNodeEx(object, nodeFlags, "%s", object->GetName().c_str());
 					object->isDefaultOpenOnHierarchy = opened; //開いているかどうかを保存しておく
 
 					//ノードに対してドラッグ（親子関係構築）
@@ -489,9 +490,45 @@ namespace CurryEngine
 						case AssetType::Prefab:
 						{
 							json prefabJson;
-							JsonFileHandler::LoadJsonFromFile(prefabJson, path.string(), JsonIOFormat::Binary);
-							GameObject* newObject = objectManager->Instantiate(prefabJson);
-							newObject->SetParent(selectNode);
+							try {
+								bool isPrefabValid = true;
+								if (!std::filesystem::exists(path)) {
+									LOG_WARNING(u8"Prefab file does not exist: " + path.u8string());
+									isPrefabValid = false;
+								}
+								if (!std::filesystem::is_regular_file(path)) {
+									LOG_WARNING(u8"Prefab path is not a regular file: " + path.u8string());
+									isPrefabValid = false;
+								}
+								if (!JsonFileHandler::LoadJsonFromFile(prefabJson, path.string(), JsonIOFormat::Binary)) {
+									LOG_WARNING(u8"Failed to load prefab JSON: " + path.u8string());
+									isPrefabValid = false;
+								}
+								if (!prefabJson.is_array() || prefabJson.empty()) {
+									LOG_WARNING(u8"Prefab JSON is not an array or is empty: " + path.u8string());
+									isPrefabValid = false;
+								}
+								for (const auto& item : prefabJson) {
+									if (!item.contains("name") || !item["name"].is_string()) {
+										LOG_WARNING(u8"Prefab JSON item does not contain a valid 'name' field: " + path.u8string());
+										isPrefabValid = false;
+										break;
+									}
+								}
+								if (!isPrefabValid) {
+									break; // プレハブのロードを中止
+								}
+
+								// プレハブのルートオブジェクトをインスタンス化し、選択中のノードの子として追加する
+								if (GameObject* newObject = objectManager->Instantiate(prefabJson)) {
+									newObject->SetParent(selectNode);
+								} else {
+									LOG_WARNING(u8"Prefab has no root: " + path.u8string());
+								}
+							} catch (const std::exception& e) {
+								LOG_WARNING(u8"Failed to load prefab: " + path.u8string());
+								LOG_WARNING(std::string(e.what()));
+							}
 							break;
 						}
 						default:

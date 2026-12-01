@@ -183,11 +183,9 @@ void LayerManager::DrawLayerSettingsGUI()
             ImGui::SameLine();
 
             // Remove Layer ボタン
+            ImGui::BeginDisabled(usedLayers.size() <= 4);
             if (ImGui::Button("-", buttonSize))
             {
-                if (usedLayers.size() <= 4) // 最低4レイヤーは残す(デフォルトの4レイヤーを削除させない)
-                    return;
-
                 // 最後の使用中レイヤーを削除
                 for (int i = MAX_LAYERS - 1; i >= 0; --i)
                 {
@@ -200,6 +198,7 @@ void LayerManager::DrawLayerSettingsGUI()
                     }
                 }
             }
+            ImGui::EndDisabled();
 
             ImGui::Separator();
 

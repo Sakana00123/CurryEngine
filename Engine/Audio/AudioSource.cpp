@@ -495,7 +495,7 @@ void AudioSource::DrawProperty(const PropertyDrawContext& context)
 		path = L"File not found: " + path;
 	}
 
-	ImGui::Text(std::string(path.begin(), path.end()).c_str());
+	ImGui::TextUnformatted(std::string(path.begin(), path.end()).c_str());
 
 	// ソースボイスが設定されていなければ何もしない
 	if (sourceVoice)
