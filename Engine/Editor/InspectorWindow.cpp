@@ -464,8 +464,9 @@ inline static void DrawInspectorProperties(EditorSelection* selection)
             // 右クリックメニュー
             if (ImGui::BeginPopupContextItem("component_context_menu", ImGuiPopupFlags_MouseButtonRight)) {
 				bool canRemove = true;
-                if (primaryComp->GetTypeName() == "Transform") {
-                    canRemove = false; // Transformは削除できない
+				Transform* transformComp = primaryComp->GetOwner() ? primaryComp->GetOwner()->GetTransform() : nullptr;
+                if (primaryComp.get() == transformComp && transformComp) {
+					canRemove = false; // Transformコンポーネントは削除できない
 				}
 
                 if (ImGui::MenuItem("Remove", NULL, false, canRemove)) {
