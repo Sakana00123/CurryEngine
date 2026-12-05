@@ -1,14 +1,14 @@
 {
-    "lastOpenedScenePath": "SampleGame",
+    "lastOpenedScenePath": "FirstPersonGame",
     "viewConfig": {
         "guizmoPivotMode": 0,
         "rotationSnap": {
             "enabled": true,
-            "snapAllAxes": false,
+            "snapAllAxes": true,
             "snapValue": [
-                15.0,
-                15.0,
-                15.0
+                5.0,
+                5.0,
+                5.0
             ]
         },
         "scaleSnap": {

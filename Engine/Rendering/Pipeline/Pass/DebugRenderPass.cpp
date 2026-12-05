@@ -34,7 +34,7 @@ void DebugRenderPass::Execute(RenderContext* rtx, Scene* scene)
 	renderState->BindBlendState(immediateContext, BlendState::Transparency);
 
 	// Physicsのデバッグ描画
-	Physics::RenderDebug(rtx);
+	Physics::RenderDebug(rtx, scene);
 
 	static constexpr float GridSize = 10.0f; // グリッドの全体サイズ
 	static constexpr int GridDivisions = static_cast<int>(GridSize); // グリッドの分割数(1mごとに線を引く)

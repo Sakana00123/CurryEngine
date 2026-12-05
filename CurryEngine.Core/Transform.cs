@@ -41,6 +41,12 @@ public sealed class Transform : Component
         set => TransformAccessor?.SetRotation(ownerId, value);
     }
 
+    public Quaternion localRotation
+    {
+        get => TransformAccessor?.GetLocalRotation(ownerId) ?? throw new InvalidOperationException("TransformAccessor is not set.");
+        set => TransformAccessor?.SetLocalRotation(ownerId, value);
+    }
+
     public Vector3 eulerAngles
     {
         get => rotation.eulerAngles;
@@ -67,6 +73,12 @@ public sealed class Transform : Component
     {
         get => TransformAccessor?.GetScale(ownerId) ?? throw new InvalidOperationException("TransformAccessor is not set.");
         set => TransformAccessor?.SetScale(ownerId, value);
+    }
+
+    public Vector3 localScale
+    {
+        get => TransformAccessor?.GetLocalScale(ownerId) ?? throw new InvalidOperationException("TransformAccessor is not set.");
+        set => TransformAccessor?.SetLocalScale(ownerId, value);
     }
 
     // ---- 方向ベクトル (読み取り専用) ----

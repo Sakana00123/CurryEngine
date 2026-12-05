@@ -281,8 +281,9 @@ public:
 	/**
 	 * @brief 物理エンジンのデバッグ描画
 	 * @param rtx 描画に必要なコンテキスト情報を持つRenderContextへのポインタ
+	 * @param scene デバッグ描画を行うシーンへのポインタ
 	 */
-	static void RenderDebug(RenderContext* rtx);
+	static void RenderDebug(RenderContext* rtx, Scene* scene);
 
 	/**
 	 * @brief 物理エンジンのデバッグ描画

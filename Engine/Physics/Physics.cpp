@@ -16,6 +16,7 @@
 #include "Engine/Rendering/Camera/CameraSystem.h"
 #include "Engine/Rendering/Camera/CameraComponent.h"
 #include "Engine/Scenes/SceneManager.h"
+#include "Engine/EditorSupport/EditorSelection.h"
 
 std::vector<Rigidbody*> Physics::s_pendingRigidbodies;
 std::vector<Collider*> Physics::s_pendingColliders;
@@ -910,7 +911,7 @@ void Physics::FixedUpdate(float fixedDeltaTime)
 	}
 }
 
-void Physics::RenderDebug(RenderContext* renderContext)
+void Physics::RenderDebug(RenderContext* renderContext, Scene* scene)
 {
 	if (!s_debugDrawEnabled) return; // デバッグ描画が無効な場合は処理をスキップ
 
@@ -922,6 +923,16 @@ void Physics::RenderDebug(RenderContext* renderContext)
 		physx::PxShape* pxShapes[128];
 		auto drawShape = [&](physx::PxShape* pxShape, const physx::PxTransform& pxShapeTransform, float contactOffset, bool sleeping)
 			{
+				auto collider = static_cast<Collider*>(pxShape->userData);
+				if (collider == nullptr)
+				{
+					return; // userDataがnullptrの場合は処理をスキップ
+				}
+				if (!scene->GetObjectManager()->GetEditorSelection()->IsSelected(collider->GetOwner()))
+				{
+					return; // 選択されていない場合は処理をスキップ
+				}
+
 				const physx::PxGeometry& pxGeometry = pxShape->getGeometry();
 				physx::PxTransform pxShapeLocalTransform = pxShape->getLocalPose(); // ローカルポーズを取得
 				const physx::PxMat44 pxShapeMat = physx::PxMat44(pxShapeTransform)/* * physx::PxMat44(pxShapeLocalTransform)*/; // ワールド座標系での形状の変換行列を計算
