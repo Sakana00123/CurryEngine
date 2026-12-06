@@ -175,6 +175,7 @@ popd</Command>
     <ClCompile Include="Engine\Editor\ModalManager.cpp" />
     <ClCompile Include="Engine\Effects\EffekseerEffectComponent.cpp" />
     <ClCompile Include="Engine\Effects\EffekseerEffectManager.cpp" />
+    <ClCompile Include="Engine\Physics\CharacterController.cpp" />
     <ClCompile Include="Engine\Resources\AnimatorControllerBuilder.cpp" />
     <ClCompile Include="Engine\Resources\AnimatorController.cpp" />
     <ClCompile Include="Engine\Animation\RhythmAnimationController.cpp" />
@@ -698,6 +699,7 @@ popd</Command>
     <ClInclude Include="Engine\Editor\ModalManager.h" />
     <ClInclude Include="Engine\Effects\EffekseerEffectComponent.h" />
     <ClInclude Include="Engine\Effects\EffekseerEffectManager.h" />
+    <ClInclude Include="Engine\Physics\CharacterController.h" />
     <ClInclude Include="Engine\Rendering\Pipeline\RenderDebug.h" />
     <ClInclude Include="Engine\Resources\AnimatorControllerBuilder.h" />
     <ClInclude Include="Engine\Resources\AnimatorController.h" />

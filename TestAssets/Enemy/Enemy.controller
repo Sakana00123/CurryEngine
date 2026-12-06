@@ -150,7 +150,7 @@
     ],
     "transitions": [
         {
-            "blendDuration": 0.25,
+            "blendDuration": 0.15000000596046448,
             "conditions": [
                 {
                     "comparison": 2,
@@ -192,7 +192,7 @@
             "toStateIndex": 2
         },
         {
-            "blendDuration": 0.25,
+            "blendDuration": 0.15000000596046448,
             "conditions": [
                 {
                     "comparison": 4,

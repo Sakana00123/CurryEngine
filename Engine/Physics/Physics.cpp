@@ -21,7 +21,7 @@
 std::vector<Rigidbody*> Physics::s_pendingRigidbodies;
 std::vector<Collider*> Physics::s_pendingColliders;
 
-static bool s_debugDrawEnabled = false;
+static bool s_debugDrawEnabled = true;
 
 // --- ヘルパー関数 ---
 
@@ -657,9 +657,13 @@ void Physics::SaveSettings()
 void Physics::Clean()
 {
 	ZoneScopedN("Physics::Clean()");
-	// 登録されたActorをすべてシーンから削除して解放
 	GetScene()->lockWrite(); // シーンへの書き込みをロック
 
+	// 登録されたコントローラーをすべて削除して解放
+	while (!controllers.empty())
+		DestroyCharacterController(controllers.begin()->first);
+
+	// 登録されたActorをすべてシーンから削除して解放
 	for (auto& [key, value] : m_actorMap)
 	{
 		if (physx::PxRigidActor* actor = value.actor)
@@ -867,6 +871,7 @@ void Physics::FixedUpdate(float fixedDeltaTime)
 	if (fixedDeltaTime > 0.0f)
 	{
 		ZoneScopedN("Physics Simulation Step");
+		StepCharacterControllers(fixedDeltaTime);
 		pxScene->simulate(fixedDeltaTime);
 		pxScene->fetchResults(true);
 	}
@@ -923,12 +928,10 @@ void Physics::RenderDebug(RenderContext* renderContext, Scene* scene)
 		physx::PxShape* pxShapes[128];
 		auto drawShape = [&](physx::PxShape* pxShape, const physx::PxTransform& pxShapeTransform, float contactOffset, bool sleeping)
 			{
-				auto collider = static_cast<Collider*>(pxShape->userData);
-				if (collider == nullptr)
-				{
-					return; // userDataがnullptrの場合は処理をスキップ
-				}
-				if (!scene->GetObjectManager()->GetEditorSelection()->IsSelected(collider->GetOwner()))
+				auto component = static_cast<Component*>(pxShape->userData);
+				if (component == nullptr || scene == nullptr) return; // userDataがnullptrの場合は処理をスキップ
+				if (component->GetOwner() == nullptr) return; // 所有者がnullptrの場合は処理をスキップ
+				if (!scene->GetObjectManager()->GetEditorSelection()->IsSelected(component->GetOwner()))
 				{
 					return; // 選択されていない場合は処理をスキップ
 				}
@@ -1262,6 +1265,42 @@ void Physics::RenderDebug(RenderContext* renderContext, Scene* scene)
 				}
 			};
 
+		std::unordered_set<const physx::PxRigidActor*> controllerActors;
+		// コントローラー
+		for (const auto& entry : controllers)
+		{
+			const auto& state = entry.second;
+			const auto& capsule =
+				static_cast<const physx::PxCapsuleController&>(*state.controller);
+
+			// 選択状態に関係なく、通常のActor描画から除外する。
+			controllerActors.insert(capsule.getActor());
+
+			const auto* owner = state.transform->GetOwner();
+			if (!scene || !owner ||
+				!scene->GetObjectManager()->GetEditorSelection()->IsSelected(owner))
+			{
+				continue;
+			}
+
+			const auto& position = capsule.getPosition();
+			const Vector3 center(
+				static_cast<float>(position.x),
+				static_cast<float>(position.y),
+				static_cast<float>(position.z));
+
+			// DrawCapsule の両端は、上下の半球の中心。
+			const float halfHeight = capsule.getHeight() * 0.5f;
+			const Vector3 axisOffset = ToVector3(capsule.getUpDirection()) * halfHeight;
+			const float drawRadius = capsule.getRadius() + capsule.getContactOffset();
+
+			DebugRenderer::DrawCapsule(
+				center + axisOffset,
+				center - axisOffset,
+				drawRadius,
+				Color(0.0f, 0.0f, 1.0f, 0.3f));
+		}
+
 		// アクター
 		{
 			physx::PxActorTypeFlags pxActorTypeFlags = physx::PxActorTypeFlag::eRIGID_DYNAMIC | physx::PxActorTypeFlag::eRIGID_STATIC;
@@ -1274,26 +1313,32 @@ void Physics::RenderDebug(RenderContext* renderContext, Scene* scene)
 				for (physx::PxU32 pxActorIndex = 0; pxActorIndex < pxNumActors; ++pxActorIndex)
 				{
 					physx::PxRigidActor* pxActor = pxActors.at(pxActorIndex);
+
+					if (controllerActors.contains(pxActor))
+					{
+						continue; // コントローラーのActorは描画しない
+					}
+
 					// TODO: contactOffsetを考慮して描画する
 					drawActor(pxActor, 0.0f);
 				}
 			}
 		}
-		// コントローラー
-		{
-			physx::PxU32 pxNumControllers = pxControllerManager->getNbControllers();
-			if (pxNumControllers > 0)
-			{
-				for (physx::PxU32 pxControllerIndex = 0; pxControllerIndex < pxNumControllers; ++pxControllerIndex)
-				{
-					physx::PxController* pxController = pxControllerManager->getController(pxControllerIndex);
-					physx::PxRigidActor* pxActor = pxController->getActor();
-					drawActor(pxActor, 0.0f);
-					drawActor(pxActor, pxController->getContactOffset());
-				}
-			}
-		}
-		//
+		//// コントローラー
+		//{
+		//	physx::PxU32 pxNumControllers = pxControllerManager->getNbControllers();
+		//	if (pxNumControllers > 0)
+		//	{
+		//		for (physx::PxU32 pxControllerIndex = 0; pxControllerIndex < pxNumControllers; ++pxControllerIndex)
+		//		{
+		//			physx::PxController* pxController = pxControllerManager->getController(pxControllerIndex);
+		//			physx::PxRigidActor* pxActor = pxController->getActor();
+		//			drawActor(pxActor, 0.0f);
+		//			drawActor(pxActor, pxController->getContactOffset());
+		//		}
+		//	}
+		//}
+		// 
 		{
 			physx::PxU32 pxNumArticulations = pxScene->getNbArticulations();
 			if (pxNumArticulations > 0)
@@ -1352,26 +1397,35 @@ void Physics::DrawGUI()
 				Vector2 rayStartScreen = InputSystem::GetMousePosition(); // マウスのスクリーン座標を取得
 				Vector3 rayStart, rayDir;
 				// カメラのスクリーン座標からワールド座標への変換を行う関数を呼び出して、rayStartとrayDirを計算する
-				//EditorCamera::ScreenPointToRay(rayStartScreen, rayStart, rayDir);
-
-				// シーンの取得やカメラの取得方法はプロジェクトによって異なるため、以下は一例です。実際のプロジェクトの構造に合わせて適切に修正してください。
-				// Componentから取得するときは、GetOwner()->GetScene()などを経由してシーンを取得することもできます。
-				SceneManager::GetLoadingSceneOrCurrentScene()->GetCameraSystem()->GetMainCamera()->ScreenPointToRay(rayStartScreen, rayStart, rayDir); // 現在のシーンのカメラシステムからスクリーン座標からレイを計算する
-
-				LOG_INFO(std::format("Ray Start: ({}, {}, {}), Ray Dir: ({}, {}, {})", rayStart.x, rayStart.y, rayStart.z, rayDir.x, rayDir.y, rayDir.z));
-
-				float rayLength = 1000.0f; // レイの長さ
-				RaycastHit hitInfo;
-				if (Raycast(rayStart, rayDir, rayLength, hitInfo, LayerMasks::Everything))
+				bool success = false;
+				if (Scene* currentScene = SceneManager::GetLoadingSceneOrCurrentScene())
 				{
-					LOG_INFO(std::format("Raycast hit at position: ({}, {}, {})", hitInfo.point.x, hitInfo.point.y, hitInfo.point.z));
-					LOG_INFO(std::format("Hit Normal: ({}, {}, {})", hitInfo.normal.x, hitInfo.normal.y, hitInfo.normal.z));
-					LOG_INFO(std::format("Hit Distance: {}", hitInfo.distance));
-					LOG_INFO(std::format("Hit Collider: {}", hitInfo.collider ? hitInfo.collider->GetOwner()->GetName() : "Null"));
+					if (CameraSystem* cameraSystem = currentScene->GetCameraSystem())
+					{
+						if (auto* mainCamera = cameraSystem->GetMainCamera())
+						{
+							mainCamera->ScreenPointToRay(rayStartScreen, rayStart, rayDir);
+							LOG_INFO(std::format("Ray Start: ({}, {}, {}), Ray Dir: ({}, {}, {})", rayStart.x, rayStart.y, rayStart.z, rayDir.x, rayDir.y, rayDir.z));
+							success = true;
+						}
+					}
 				}
-				else
+				// レイキャストを実行
+				if (success)
 				{
-					LOG_INFO("Raycast did not hit anything.");
+					float rayLength = 1000.0f; // レイの長さ
+					RaycastHit hitInfo;
+					if (Raycast(rayStart, rayDir, rayLength, hitInfo, LayerMasks::Everything))
+					{
+						LOG_INFO(std::format("Raycast hit at position: ({}, {}, {})", hitInfo.point.x, hitInfo.point.y, hitInfo.point.z));
+						LOG_INFO(std::format("Hit Normal: ({}, {}, {})", hitInfo.normal.x, hitInfo.normal.y, hitInfo.normal.z));
+						LOG_INFO(std::format("Hit Distance: {}", hitInfo.distance));
+						LOG_INFO(std::format("Hit Collider: {}", hitInfo.collider ? hitInfo.collider->GetOwner()->GetName() : "Null"));
+					}
+					else
+					{
+						LOG_INFO("Raycast did not hit anything.");
+					}
 				}
 			}
 		}
@@ -3082,6 +3136,207 @@ void Physics::RemoveShape(ShapeHandle shapeHandle)
 		}
 	}
 }
+
+// ------------------------- CharacterController -------------------------
+#include "CharacterController.h"
+
+CharacterControllerHandle Physics::CreateCharacterController(CharacterController* characterController)
+{
+	auto* owner = characterController->GetOwner();
+	auto* transform = characterController->GetTransform();
+	if (!pxControllerManager || !owner || !transform)
+		return 0; // CharacterControllerの作成に失敗
+
+	const float radians = characterController->GetSlopeLimit()
+		* DirectX::XM_PI / 180.0f;
+
+	physx::PxCapsuleControllerDesc desc;
+	desc.material = GetMaterial(DEFAULT_MATERIAL_HANDLE);
+	desc.radius = characterController->GetRadius();
+	desc.height = characterController->GetHeight();
+	desc.stepOffset = characterController->GetStepOffset();
+	desc.contactOffset = characterController->GetContactOffset();
+	desc.slopeLimit = std::max(0.0f, std::cos(radians));
+	desc.climbingMode = physx::PxCapsuleClimbingMode::eCONSTRAINED;
+
+	const Vector3 foot = transform->GetWorldPosition();
+	const float footToCenter =
+		desc.height * 0.5f + desc.radius + desc.contactOffset;
+
+	desc.position = physx::PxExtendedVec3(
+		foot.x + desc.upDirection.x * footToCenter,
+		foot.y + desc.upDirection.y * footToCenter,
+		foot.z + desc.upDirection.z * footToCenter);
+
+	if (!desc.isValid())
+		return 0;
+
+	auto* controller = pxControllerManager->createController(desc);
+	if (!controller)
+		return 0;
+	controller->setUserData(characterController);
+
+	// 今は形状を通常の Raycast・物理接触から除外する。
+	physx::PxShape* shape = nullptr;
+	if (controller->getActor()->getShapes(&shape, 1) == 1)
+	{
+		shape->setFlag(physx::PxShapeFlag::eSCENE_QUERY_SHAPE, false);
+		shape->setFlag(physx::PxShapeFlag::eSIMULATION_SHAPE, false);
+
+		// Collider への参照を保持するために、userData に CharacterController を設定する
+		shape->userData = characterController;
+	}
+
+	// CharacterControllerHandle を生成して、controllers に登録する
+	const auto handle = nextControllerHandle++;
+	controllers.emplace(handle, CharacterControllerState{
+		controller, transform, Vector3(), owner->GetLayer()
+		});
+	return handle;
+}
+
+void Physics::DestroyCharacterController(CharacterControllerHandle handle)
+{
+	const auto it = controllers.find(handle);
+	if (it == controllers.end())
+		return;
+
+	it->second.controller->release();
+	controllers.erase(it);
+}
+
+void Physics::ApplyCharacterControllerSettings(CharacterControllerHandle handle)
+{
+	const auto it = controllers.find(handle);
+	if (it == controllers.end())
+		return;
+	auto& state = it->second;
+	auto& controller = static_cast<physx::PxCapsuleController&>(*state.controller);
+	physx::PxShape* shape = nullptr;
+	CharacterController* characterController = static_cast<CharacterController*>(state.controller->getUserData());
+
+	if (characterController == nullptr)
+		return; // CharacterController が nullptr の場合は処理を中断
+
+	// 設定を反映する
+	controller.setRadius(characterController->GetRadius());
+	controller.setHeight(characterController->GetHeight());
+	controller.setStepOffset(characterController->GetStepOffset());
+	controller.setContactOffset(characterController->GetContactOffset());
+	controller.setSlopeLimit(std::max(0.0f, std::cos(characterController->GetSlopeLimit() * DirectX::XM_PI / 180.0f)));
+	controller.setClimbingMode(physx::PxCapsuleClimbingMode::eCONSTRAINED);
+
+	SetCharacterPosition(handle, state.transform->GetWorldPosition());
+}
+
+void Physics::SetCharacterPosition(CharacterControllerHandle handle, const Vector3& position)
+{
+	const auto it = controllers.find(handle);
+	if (it != controllers.end())
+	{
+		auto& state = it->second;
+		physx::PxExtendedVec3 newPos(position.x, position.y, position.z);
+		state.controller->setFootPosition(newPos);
+	}
+}
+
+void Physics::GetCharacterPosition(CharacterControllerHandle handle, Vector3& outPosition)
+{
+	const auto it = controllers.find(handle);
+	if (it != controllers.end())
+	{
+		auto& state = it->second;
+		const physx::PxExtendedVec3 pos = state.controller->getFootPosition();
+		outPosition = Vector3(static_cast<float>(pos.x), static_cast<float>(pos.y), static_cast<float>(pos.z));
+	}
+}
+
+namespace
+{
+	class CharacterQueryFilter final : public physx::PxQueryFilterCallback
+	{
+	public:
+		CharacterQueryFilter(Layer layer, LayerMask mask)
+			: layerBit(ToMask(layer)), collisionMask(mask) {
+		}
+
+		physx::PxQueryHitType::Enum preFilter(
+			const physx::PxFilterData&, const physx::PxShape* shape,
+			const physx::PxRigidActor*, physx::PxHitFlags&) override
+		{
+			if (shape->getFlags() & physx::PxShapeFlag::eTRIGGER_SHAPE)
+				return physx::PxQueryHitType::eNONE;
+
+			const auto data = shape->getQueryFilterData();
+			const bool collides = (collisionMask & data.word0) != 0
+				&& (data.word1 & layerBit) != 0;
+			return collides ? physx::PxQueryHitType::eTOUCH
+				: physx::PxQueryHitType::eNONE;
+		}
+
+		physx::PxQueryHitType::Enum postFilter(
+			const physx::PxFilterData&, const physx::PxQueryHit&,
+			const physx::PxShape*, const physx::PxRigidActor*) override
+		{
+			return physx::PxQueryHitType::eTOUCH;
+		}
+
+	private:
+		LayerMask layerBit;
+		LayerMask collisionMask;
+	};
+}
+
+void Physics::MoveCharacterController(CharacterControllerHandle handle, const Vector3& displacement)
+{
+	const auto it = controllers.find(handle);
+	if (it != controllers.end())
+		it->second.displacement = displacement;
+
+}
+
+bool Physics::IsCharacterGrounded(CharacterControllerHandle handle)
+{
+	const auto it = controllers.find(handle);
+	return it != controllers.end() && it->second.grounded;
+}
+
+void Physics::GetCharacterCenter(CharacterControllerHandle handle, Vector3& outCenter)
+{
+	const auto it = controllers.find(handle);
+	if (it != controllers.end())
+	{
+		auto& state = it->second;
+		const physx::PxExtendedVec3 pos = state.controller->getFootPosition();
+		outCenter = Vector3(static_cast<float>(pos.x), static_cast<float>(pos.y), static_cast<float>(pos.z));
+	}
+}
+
+void Physics::StepCharacterControllers(float deltaTime)
+{
+	const float gravityY = GetGravity().y;
+
+	for (auto& [handle, state] : controllers)
+	{
+		CharacterQueryFilter queryFilter(
+			state.layer, GetCollisionMask(state.layer));
+		const physx::PxControllerFilters filters(nullptr, &queryFilter);
+
+		// キャラクターコントローラーを移動させる
+		const auto flags = state.controller->move(
+			ToPxVec3(state.displacement), 0.0001f, deltaTime, filters);
+
+		// 接地判定を更新する
+		state.grounded = (flags & physx::PxControllerCollisionFlag::eCOLLISION_DOWN);
+
+		// キャラクターの位置をTransformに反映する
+		const physx::PxExtendedVec3 pos = state.controller->getFootPosition();
+		state.transform->SetWorldPosition(Vector3(static_cast<float>(pos.x), static_cast<float>(pos.y), static_cast<float>(pos.z)));
+	}
+}
+
+
+
 
 physx::PxMaterial* Physics::GetMaterial(MaterialHandle materialHandle)
 {

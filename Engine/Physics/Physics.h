@@ -42,6 +42,9 @@ using MaterialHandle = int;
 class Rigidbody;
 class Collider;
 
+class CharacterController;
+using CharacterControllerHandle = std::uint64_t;
+
 // アクターのデータを管理する構造体
 /** @brief ActorData を表す構造体です。 */
 struct ActorData
@@ -131,14 +134,15 @@ struct HeightFieldColliderData : public ColliderData
 	float colScale; // 列方向のスケール
 };
 
-/** @brief CharacterControllerData を表す構造体です。 */
-struct CharacterControllerData : public ColliderData
+struct CharacterControllerState
 {
-	float radius; // キャラクターコントローラーの半径
-	float height; // キャラクターコントローラーの高さ
-	Vector3 center; // キャラクターコントローラーの中心位置（ローカル座標）
+	physx::PxController* controller;
+	Transform* transform;
+	Vector3 centerOffset;
+	Layer layer;
+	Vector3 displacement{ 0.0f, 0.0f, 0.0f };
+	bool grounded = false;
 };
-
 
 // 物理エンジンのイベントコールバックを処理するクラス
 /** @brief SimulationEventCallback を表すクラスです。 */
@@ -991,6 +995,42 @@ public:
 	 */
 	static void RemoveShape(ShapeHandle shapeHandle); // ActorHandle と ShapeHandle に対応する PxShape* を削除する関数
 
+
+	// --- CharacterController ---
+	
+	/**
+	 * @brief CharacterController の生成を行います。
+	 */
+	static CharacterControllerHandle CreateCharacterController(CharacterController* characterController);
+	/**
+	 * @brief CharacterController の削除を行います。
+	 */
+	static void DestroyCharacterController(CharacterControllerHandle handle);
+	/**
+	 * @brief CharacterController の更新を行います。
+	 */
+	static void ApplyCharacterControllerSettings(CharacterControllerHandle handle);
+	/**
+	 * @brief CharacterController の位置を設定します。
+	 */
+	static void SetCharacterPosition(CharacterControllerHandle handle, const Vector3& position);
+	/**
+	 * @brief CharacterController の位置を取得します。
+	 */
+	static void GetCharacterPosition(CharacterControllerHandle handle, Vector3& outPosition);
+	/**
+	 * @brief CharacterController の移動を行います。
+	 */
+	static void MoveCharacterController(CharacterControllerHandle handle, const Vector3& displacement);
+	/**
+	 * @brief CharacterController が地面に接しているかを判定します。
+	 */
+	static bool IsCharacterGrounded(CharacterControllerHandle handle);
+	/**
+	 * @brief CharacterController の中心位置を取得します。
+	 */
+	static void GetCharacterCenter(CharacterControllerHandle handle, Vector3& outCenter);
+
 	/**
 	 * @brief 保持している内容を消去します。
 	 */
@@ -1009,6 +1049,13 @@ public:
 	static physx::PxControllerManager* GetControllerManager() { return pxControllerManager; }
 
 private:
+
+	/**
+	 * @brief CharacterController の更新を行います。
+	 */
+	static void StepCharacterControllers(float deltaTime);
+
+private:
 	static inline ActorHandle nextActorHandle = 1; // 次に割り当てるActorHandleの値
 	
 	static inline ShapeHandle nextShapeHandle = 1; // 次に割り当てるShapeHandleの値
@@ -1021,6 +1068,11 @@ private:
 
 	static inline std::vector<std::pair<std::string, MaterialHandle>> m_materialNameMap; // マテリアルの名前とMaterialHandleのペアを格納するベクター。マテリアルの名前からMaterialHandleを検索するために使用します。
 	static inline bool m_materialNameMapDirty = false; // マテリアルの名前とMaterialHandleのマップが最新でないことを示すフラグ。マテリアルの追加、削除、特性の変更などが行われた際にtrueに設定され、UpdateMaterialNameMap()が呼び出された際にfalseにリセットされます。
+
+	// --- CharacterController の管理 ---
+
+	static inline std::unordered_map<CharacterControllerHandle, CharacterControllerState> controllers;
+	static inline CharacterControllerHandle nextControllerHandle = 1;
 
 	// --- レイヤー衝突設定の管理 ---
 

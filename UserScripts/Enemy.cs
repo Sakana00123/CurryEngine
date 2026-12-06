@@ -20,8 +20,13 @@ public class Enemy : Behaviour
     [SerializeField] float attackCooldown = 3f;
     [SerializeField] float knockbackForce = 5f;
     [SerializeField] bool ignoreMoveY = true;
+
+    [SerializeField] float gravity = 120f;
+
     Animator? animator;
     AudioSource? audioSource;
+    private CharacterController? characterController;
+    private Vector3 moveDirection;
 
     float attackTimer = 0f;
 
@@ -39,6 +44,7 @@ public class Enemy : Behaviour
     {
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
+        characterController = GetComponent<CharacterController>();
     }
 
     // Update is called once per frame
@@ -89,33 +95,37 @@ public class Enemy : Behaviour
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.DeltaTime * 5f);
             }
 
+
+            Vector3 movement = directionToPlayer.normalized * speed;
+            
             // プレイヤーとの距離を計算
             float distanceToPlayer = directionToPlayer.magnitude;
 
             if (distanceToPlayer > chaseDistance) {
-                // プレイヤーが追いかける距離より遠い場合は何もしない
-                if (animator != null)
-                {
-                    animator.SetFloat("Speed", 0.0f);
-                }
-                return;
+                // プレイヤーが追いかける距離より遠い場合は移動量を0にする
+                movement = Vector3.zero;
             }
             if (distanceToPlayer < stopDistance) {
-                // プレイヤーが静止する距離より近い場合は何もしない
-                if (animator != null)
-                {
-                    animator.SetFloat("Speed", 0.0f);
-                }
-                return;
+                // プレイヤーが静止する距離より近い場合は移動量を0にする
+                movement = Vector3.zero;
             }
 
-            Vector3 movement = directionToPlayer.normalized * speed;
-
             // プレイヤーに向かって移動する
-            transform.position += movement * Time.DeltaTime;
+            // CharacterControllerを使用して移動する場合
+            if (characterController != null)
+            {
+                //if (characterController.IsGrounded())
+                {
+                    moveDirection = movement;
+                }
+
+                moveDirection.y -= gravity * Time.DeltaTime;
+                characterController.Move(moveDirection * Time.DeltaTime);
+            }
             if (animator != null)
             {
-                animator.SetFloat("Speed", movement.magnitude);
+                Vector3 horizontalMoveDirection = new Vector3(moveDirection.x, 0f, moveDirection.z);
+                animator.SetFloat("Speed", horizontalMoveDirection.magnitude);
             }
 
             //if (TryGetComponent<Rigidbody>(out Rigidbody rigidbody))

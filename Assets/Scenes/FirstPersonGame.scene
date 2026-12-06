@@ -1,7 +1,7 @@
 {
     "editorCamera": {
         "aspect": 1.7777777910232544,
-        "distance": 14.200003623962402,
+        "distance": 14.500004768371582,
         "farZ": 1000.0,
         "fieldOfView": 60.0,
         "maxAngleX": 70.0,
@@ -10,16 +10,16 @@
         "minDistance": 0.10000000149011612,
         "nearZ": 0.10000000149011612,
         "position": [
-            -1.9411009550094604,
-            -2.4420433044433594,
-            -5.1751933097839355
+            2.3977606296539307,
+            -1.1384015083312988,
+            -7.400667667388916
         ],
         "rotateSpeed": 3.0,
         "rotation": [
-            0.05380811169743538,
-            -0.921418309211731,
-            0.1380150467157364,
-            0.3592282235622406
+            7.067766273394227e-05,
+            0.9927199482917786,
+            -0.12044385820627213,
+            0.000589531846344471
         ],
         "speed": 3.0
     },
@@ -63,7 +63,7 @@
                     "farClip": 1000.0,
                     "fieldOfView": 60.0,
                     "id": "16392258771335762048",
-                    "isMainCamera": true,
+                    "isMainCamera": false,
                     "name": "CameraComponent",
                     "nearClip": 0.10000000149011612,
                     "priority": 1000,
@@ -77,6 +77,125 @@
             "parent": "9878914104694886214",
             "parentId": "0",
             "priority": 0,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "anchorMax": [
+                        0.5,
+                        0.5
+                    ],
+                    "anchorMin": [
+                        0.5,
+                        0.5
+                    ],
+                    "anchoredPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "angle": 0.0,
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "15023861726221993088",
+                    "localSortingOrder": 0,
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "RectTransform",
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "size": [
+                        100.0,
+                        100.0
+                    ],
+                    "type": "RectTransform"
+                },
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "enableMask": false,
+                    "enabledSelf": true,
+                    "id": "1511638204518091666",
+                    "isInputEnabled": true,
+                    "isRaycastTarget": true,
+                    "maskMaterial": {
+                        "blendState": 5,
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/SpriteMaskPS.cso",
+                            "1": "./Assets/Shaders/sprite_vs.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "maskTexture": ""
+                            },
+                            "1": {
+                                "colorMap": ""
+                            }
+                        }
+                    },
+                    "material": {
+                        "blendState": 5,
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/sprite_ps.cso",
+                            "1": "./Assets/Shaders/sprite_vs.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "color_map": ".\\TestAssets\\UI\\reticle.png"
+                            }
+                        }
+                    },
+                    "name": "Image",
+                    "priority": 1000,
+                    "sh": 1301.0,
+                    "sw": 1301.0,
+                    "sx": 0.0,
+                    "sy": 0.0,
+                    "type": "Image",
+                    "uv": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            ],
+            "id": "9828163758218401248",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "Image",
+            "parent": "7087144494191658523",
+            "parentId": "0",
+            "priority": 1000,
             "version": 1
         },
         {
@@ -118,7 +237,7 @@
             "name": "Neck",
             "parent": "837495356795042458",
             "parentId": "0",
-            "priority": 1000,
+            "priority": 2000,
             "version": 1
         },
         {
@@ -196,6 +315,7 @@
                         "attackCooldown": 3,
                         "attackDamage": 10,
                         "chaseDistance": 40,
+                        "gravity": 9.81,
                         "health": 100,
                         "ignoreMoveY": false,
                         "knockbackForce": 5,
@@ -241,7 +361,7 @@
             "name": "Drone_1",
             "parent": "0",
             "parentId": "0",
-            "priority": 2000,
+            "priority": 3000,
             "version": 1
         },
         {
@@ -298,7 +418,7 @@
             "name": "Point Light",
             "parent": "0",
             "parentId": "0",
-            "priority": 3000,
+            "priority": 4000,
             "version": 1
         },
         {
@@ -377,7 +497,7 @@
             "name": "PBRCharacter",
             "parent": "0",
             "parentId": "0",
-            "priority": 4000,
+            "priority": 5000,
             "version": 1
         },
         {
@@ -468,7 +588,7 @@
             "name": "Stage2 (2)",
             "parent": "0",
             "parentId": "0",
-            "priority": 5000,
+            "priority": 6000,
             "version": 1
         },
         {
@@ -518,7 +638,7 @@
             "name": "Laser",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 6000,
+            "priority": 7000,
             "version": 1
         },
         {
@@ -570,7 +690,7 @@
             "name": "Foot",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 7000,
+            "priority": 8000,
             "version": 1
         },
         {
@@ -688,7 +808,7 @@
             "name": "Cube",
             "parent": "0",
             "parentId": "0",
-            "priority": 8000,
+            "priority": 9000,
             "version": 1
         },
         {
@@ -806,7 +926,7 @@
             "name": "Cube (1)",
             "parent": "0",
             "parentId": "0",
-            "priority": 9000,
+            "priority": 10000,
             "version": 1
         },
         {
@@ -928,11 +1048,11 @@
             "name": "Cube (2)",
             "parent": "0",
             "parentId": "0",
-            "priority": 10000,
+            "priority": 11000,
             "version": 1
         },
         {
-            "activeSelf": true,
+            "activeSelf": false,
             "components": [
                 {
                     "coordinateSystem": 0,
@@ -1039,6 +1159,9 @@
                     "enabledSelf": true,
                     "fields": {
                         "acceleration": 5,
+                        "gravity": 9.81,
+                        "jumpForce": 60,
+                        "maxJumpCount": 2,
                         "neck": "Component(objectId: 2693130921539441255, ownerId: 9878914104694886214)",
                         "speed": 0
                     },
@@ -1073,7 +1196,136 @@
             "name": "Player",
             "parent": "0",
             "parentId": "0",
-            "priority": 11000,
+            "priority": 12000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "2170973214602891840",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        4.699999809265137,
+                        0.0,
+                        2.300001382827759
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.009999999776482582,
+                        0.009999999776482582,
+                        0.009999999776482582
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "animationEnable": true,
+                    "blendEnable": true,
+                    "enableShadow": true,
+                    "enabledSelf": false,
+                    "filePath": ".\\TestAssets\\Player\\SK_Mannequin.gltf",
+                    "id": "16671221603604415585",
+                    "material": {
+                        "blendState": 5,
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/gltf_model_ps.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "materialTextures[0]": ""
+                            },
+                            "1": {
+                                "materialTextures[1]": ""
+                            },
+                            "2": {
+                                "materialTextures[2]": ""
+                            },
+                            "3": {
+                                "materialTextures[3]": ""
+                            },
+                            "4": {
+                                "materialTextures[4]": ""
+                            }
+                        }
+                    },
+                    "name": "GltfModelRenderer",
+                    "priority": 1000,
+                    "staticBatching": false,
+                    "type": "GltfModelRenderer"
+                },
+                {
+                    "controllerAssetId": "89edb9e261040a218a81045d4f37d4d9",
+                    "enabledSelf": false,
+                    "id": "14225541830315399665",
+                    "name": "Animator",
+                    "priority": 2000,
+                    "targetModelRendererId": "16671221603604415585",
+                    "type": "Animator"
+                },
+                {
+                    "enabledSelf": true,
+                    "filePath": ".\\Assets\\Sounds\\SE\\hitPin.wav\u0000",
+                    "id": "9475716769315745316",
+                    "loop": false,
+                    "name": "AudioSource",
+                    "playOnStart": false,
+                    "priority": 3000,
+                    "soundType": 1,
+                    "type": "AudioSource",
+                    "use3DAudio": false,
+                    "volume": 1.0
+                },
+                {
+                    "enabledSelf": true,
+                    "fields": {
+                        "acceleration": 5,
+                        "gravity": 36,
+                        "jumpForce": 10,
+                        "maxJumpCount": 2,
+                        "neck": "Component(objectId: 7957911005957983817, ownerId: 1462729003170540662)",
+                        "speed": 0
+                    },
+                    "id": "15019491610927836080",
+                    "name": "ScriptComponent",
+                    "priority": 4000,
+                    "scriptName": "FirstPersonController",
+                    "type": "ScriptComponent"
+                },
+                {
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "height": 1.0,
+                    "id": "12332990118581975245",
+                    "name": "CharacterController",
+                    "priority": 5000,
+                    "radius": 0.4000000059604645,
+                    "slopeLimit": 45.0,
+                    "stepOffset": 0.30000001192092896,
+                    "type": "CharacterController"
+                }
+            ],
+            "id": "17684748893237419477",
+            "isDefaultOpenOnHierarchy": false,
+            "layer": 4,
+            "name": "Player (1)",
+            "parent": "0",
+            "parentId": "0",
+            "priority": 13000,
             "version": 1
         },
         {
@@ -1194,7 +1446,8 @@
                         "hoveringForce": 5,
                         "jumpForce": 100,
                         "maxHoveringTime": 1,
-                        "speed": 0
+                        "speed": 0,
+                        "turnSpeed": 5
                     },
                     "id": "10502313803227114740",
                     "name": "ScriptComponent",
@@ -1209,7 +1462,7 @@
             "name": "Jammo",
             "parent": "0",
             "parentId": "0",
-            "priority": 12000,
+            "priority": 14000,
             "version": 1
         },
         {
@@ -1318,7 +1571,7 @@
             "name": "AttackCollider",
             "parent": "837495356795042458",
             "parentId": "0",
-            "priority": 13000,
+            "priority": 15000,
             "version": 1
         },
         {
@@ -1450,7 +1703,7 @@
             "name": "Mixamo",
             "parent": "0",
             "parentId": "0",
-            "priority": 14000,
+            "priority": 16000,
             "version": 1
         },
         {
@@ -1537,10 +1790,11 @@
                         "attackCooldown": 3,
                         "attackDamage": 10,
                         "chaseDistance": 30,
+                        "gravity": 720,
                         "health": 100,
                         "ignoreMoveY": true,
                         "knockbackForce": 500,
-                        "playerObject": "GameObject(objectId: 837495356795042458)",
+                        "playerObject": "GameObject(objectId: 17684748893237419477)",
                         "speed": 3,
                         "stopDistance": 3
                     },
@@ -1551,48 +1805,29 @@
                     "type": "ScriptComponent"
                 },
                 {
-                    "constraints": 56,
-                    "enabledSelf": true,
-                    "id": "8036829134545887428",
-                    "isKinematic": false,
-                    "mass": 60.0,
-                    "name": "Rigidbody",
-                    "priority": 4000,
-                    "sleepThreshold": 0.004999999888241291,
-                    "type": "Rigidbody",
-                    "useCCD": false,
-                    "useGravity": true
-                },
-                {
-                    "autoFit": false,
-                    "center": [
-                        0.0009824037551879883,
-                        0.8976590633392334,
-                        0.05815454572439194
-                    ],
-                    "contactOffset": 0.019999999552965164,
-                    "enabledSelf": true,
-                    "height": 0.6499999761581421,
-                    "id": "13097096540546916805",
-                    "isTrigger": false,
-                    "material": 0,
-                    "name": "CapsuleCollider",
-                    "priority": 5000,
-                    "radius": 0.24175749719142914,
-                    "type": "CapsuleCollider"
-                },
-                {
                     "enabledSelf": true,
                     "filePath": ".\\TestAssets\\Sounds\\SE\\shot.wav\u0000",
                     "id": "7033305961867348724",
                     "loop": false,
                     "name": "AudioSource",
                     "playOnStart": false,
-                    "priority": 6000,
+                    "priority": 4000,
                     "soundType": 1,
                     "type": "AudioSource",
                     "use3DAudio": false,
                     "volume": 0.5249999761581421
+                },
+                {
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "height": 1.2000000476837158,
+                    "id": "5512623053048895718",
+                    "name": "CharacterController",
+                    "priority": 5000,
+                    "radius": 0.30000001192092896,
+                    "slopeLimit": 45.0,
+                    "stepOffset": 0.30000001192092896,
+                    "type": "CharacterController"
                 }
             ],
             "id": "17485635321023068941",
@@ -1601,7 +1836,7 @@
             "name": "Enemy",
             "parent": "0",
             "parentId": "0",
-            "priority": 15000,
+            "priority": 17000,
             "version": 1
         },
         {
@@ -1643,7 +1878,7 @@
             "name": "CameraFocusTarget",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 16000,
+            "priority": 18000,
             "version": 1
         },
         {
@@ -1762,7 +1997,7 @@
             "name": "PlayerHPBar",
             "parent": "7087144494191658523",
             "parentId": "0",
-            "priority": 17000,
+            "priority": 19000,
             "version": 1
         },
         {
@@ -1876,11 +2111,11 @@
             "name": "box",
             "parent": "0",
             "parentId": "0",
-            "priority": 18000,
+            "priority": 20000,
             "version": 1
         },
         {
-            "activeSelf": false,
+            "activeSelf": true,
             "components": [
                 {
                     "anchorMax": [
@@ -1928,8 +2163,8 @@
                         1.0
                     ],
                     "size": [
-                        2560.0,
-                        1369.0
+                        1920.0,
+                        1080.0
                     ],
                     "type": "RectTransform"
                 },
@@ -1951,12 +2186,12 @@
                 }
             ],
             "id": "7087144494191658523",
-            "isDefaultOpenOnHierarchy": false,
+            "isDefaultOpenOnHierarchy": true,
             "layer": 0,
             "name": "Canvas",
             "parent": "0",
             "parentId": "0",
-            "priority": 19000,
+            "priority": 21000,
             "version": 1
         },
         {
@@ -2005,7 +2240,7 @@
             "name": "EventSystem",
             "parent": "0",
             "parentId": "0",
-            "priority": 20000,
+            "priority": 22000,
             "version": 1
         },
         {
@@ -2060,7 +2295,7 @@
             "name": "Directional Light",
             "parent": "0",
             "parentId": "0",
-            "priority": 21000,
+            "priority": 23000,
             "version": 1
         },
         {
@@ -2161,7 +2396,7 @@
             "name": "Ground",
             "parent": "0",
             "parentId": "0",
-            "priority": 22000,
+            "priority": 24000,
             "version": 1
         },
         {
@@ -2283,7 +2518,7 @@
             "name": "PlayerBall",
             "parent": "0",
             "parentId": "0",
-            "priority": 23000,
+            "priority": 25000,
             "version": 1
         },
         {
@@ -2338,7 +2573,7 @@
             "name": "EnemySpawner",
             "parent": "0",
             "parentId": "0",
-            "priority": 24000,
+            "priority": 26000,
             "version": 1
         },
         {
@@ -2393,7 +2628,212 @@
             "name": "ObjectSpawner",
             "parent": "0",
             "parentId": "0",
-            "priority": 25000,
+            "priority": 27000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "7957911005957983817",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        0.0,
+                        170.0,
+                        0.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "type": "Transform"
+                }
+            ],
+            "id": "1462729003170540662",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "Neck (1)",
+            "parent": "17684748893237419477",
+            "parentId": "0",
+            "priority": 28000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "12825056915041140682",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        1.52587890625e-05,
+                        0.0,
+                        12.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        2.378622454557444e-08,
+                        1.0
+                    ],
+                    "scale": [
+                        0.9999998807907104,
+                        0.9999980330467224,
+                        0.9999975562095642
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "aspect": 1.7777777910232544,
+                    "enabledSelf": true,
+                    "farClip": 1000.0,
+                    "fieldOfView": 60.0,
+                    "id": "9832661679987804826",
+                    "isMainCamera": true,
+                    "name": "CameraComponent",
+                    "nearClip": 0.10000000149011612,
+                    "priority": 1000,
+                    "type": "CameraComponent"
+                }
+            ],
+            "id": "8636729602638286285",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "MainCamera (1)",
+            "parent": "1462729003170540662",
+            "parentId": "0",
+            "priority": 29000,
+            "version": 1
+        },
+        {
+            "activeSelf": false,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "14846436522907253289",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        0.0,
+                        130.0,
+                        39.999996185302734
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "enabledSelf": false,
+                    "id": "7043455075477042083",
+                    "material": {
+                        "blendState": 5,
+                        "cbuffers": {
+                            "1": {
+                                "materialColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/geometric_primitive_ps.cso",
+                            "1": "./Assets/Shaders/geometric_primitive_vs.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "texture0": ""
+                            }
+                        }
+                    },
+                    "name": "PrimitiveRenderer",
+                    "priority": 1000,
+                    "shape": 2,
+                    "type": "PrimitiveRenderer"
+                },
+                {
+                    "autoFit": true,
+                    "center": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "id": "6748544069226495704",
+                    "isTrigger": true,
+                    "material": 0,
+                    "name": "SphereCollider",
+                    "priority": 2000,
+                    "radius": 2.0,
+                    "type": "SphereCollider"
+                },
+                {
+                    "enabledSelf": true,
+                    "fields": {
+                        "attackCollider": "Component(objectId: 6691945147698394091, ownerId: 7141469550880191553)",
+                        "attackCount": 0
+                    },
+                    "id": "7989051310871788273",
+                    "name": "ScriptComponent",
+                    "priority": 3000,
+                    "scriptName": "AttackController",
+                    "type": "ScriptComponent"
+                }
+            ],
+            "id": "16564459413950538827",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 8,
+            "name": "AttackCollider (1)",
+            "parent": "17684748893237419477",
+            "parentId": "0",
+            "priority": 30000,
             "version": 1
         }
     ]

@@ -4,15 +4,26 @@ using CurryEngine.Math;
 public class FirstPersonController : Behaviour
 {
     [SerializeField] Transform neck;
-    Animator? animator;
     public float speed = 0.0f;
     public float acceleration = 5.0f;
+
+    public float gravity = 120f;
+    public float jumpForce = 60.0f;
+    public int maxJumpCount = 2;
+
+    Animator? animator;
     Vector2 prevInput = Vector2.zero;
     private float rotationX = 0.0f;
+
+    private CharacterController? characterController;
+    private Vector3 moveDirection;
+    private Vector3 velocity;
+    private int jumpCount = 0;
     // Start is called before the first frame update
     public override void Start()
     {
         animator = GetComponent<Animator>();
+        characterController = GetComponent<CharacterController>();
     }
 
     // Update is called once per frame
@@ -61,12 +72,42 @@ public class FirstPersonController : Behaviour
                 {
                     speed *= 2.0f; // Double the speed when running
                 }
-                transform.Translate(direction.normalized * speed * Time.DeltaTime);
+                
+                {
+                    transform.Translate(direction.normalized * speed * Time.DeltaTime);
+                }
             }
             else
             {
                 speed = 0.0f;
             }
+        }
+
+        // CharacterControllerを使用して移動する場合
+        if (characterController != null)
+        {
+            Vector3 movement = direction.normalized * speed;
+            moveDirection.x = movement.x;
+            moveDirection.z = movement.z;
+
+            if (characterController.IsGrounded())
+            {
+                moveDirection.y = 0f; // 水平方向のみに制限
+                velocity.y = 0f; // 速度をリセット
+                jumpCount = 0; // ジャンプ回数をリセット
+            }
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                if (jumpCount < maxJumpCount) // ジャンプ回数が最大値未満の場合
+                {
+                    velocity.y = jumpForce; // 上方向の速度を設定
+                    jumpCount++; // ジャンプ回数を増加
+                }
+            }
+
+            velocity.y -= gravity * Time.DeltaTime;
+            moveDirection.y = velocity.y;
+            characterController.Move(moveDirection * Time.DeltaTime);
         }
 
         // 回転処理
