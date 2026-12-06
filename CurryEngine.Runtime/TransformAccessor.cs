@@ -25,6 +25,16 @@ namespace CurryEngine.Runtime
             return NativeMethods.Transform_GetLocalPosition(transformId);
         }
 
+        public Quaternion GetLocalRotation(ulong transformId)
+        {
+            return NativeMethods.Transform_GetLocalRotation(transformId);
+        }
+
+        public Vector3 GetLocalScale(ulong transformId)
+        {
+            return NativeMethods.Transform_GetLocalScale(transformId);
+        }
+
         public ulong GetParent(ulong transformId)
         {
             return NativeMethods.Transform_GetParent(transformId);
@@ -68,6 +78,16 @@ namespace CurryEngine.Runtime
         public void SetLocalPosition(ulong transformId, Vector3 localPosition)
         {
             NativeMethods.Transform_SetLocalPosition(transformId, localPosition);
+        }
+
+        public void SetLocalRotation(ulong transformId, Quaternion localRotation)
+        {
+            NativeMethods.Transform_SetLocalRotation(transformId, localRotation);
+        }
+
+        public void SetLocalScale(ulong transformId, Vector3 localScale)
+        {
+            NativeMethods.Transform_SetLocalScale(transformId, localScale);
         }
 
         public void SetParent(ulong transformId, ulong parentTransformId)
