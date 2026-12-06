@@ -133,7 +133,7 @@ void GameRenderPipeline::SetupRenderPasses()
 	AddRenderPass(std::make_unique<ParticlePass>());
 	AddRenderPass(std::make_unique<ShadowMapPass>());
 	AddRenderPass(std::make_unique<ShadowApplyPass>());
-	AddRenderPass(std::make_unique<PFX_OutLinePass>());
+	//AddRenderPass(std::make_unique<PFX_OutLinePass>());
 	AddRenderPass(std::make_unique<UIPass>());
 	AddRenderPass(std::make_unique<PostProcessPass>());
 	//PFX
