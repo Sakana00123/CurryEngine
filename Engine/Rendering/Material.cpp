@@ -775,7 +775,7 @@ json Material::Serialize() const
 			const ShaderReflectionData::ConstantBufferLayout* layout = m_ShaderBindings[i].shader->GetConstantBufferLayout(cbName);
 			if (!layout)
 			{
-				LOG_WARNING("Warning: Material::Serialize skipped CBuffer " + cbName + " because its layout was not found in the shader.");
+				//LOG_WARNING("Warning: Material::Serialize skipped CBuffer " + cbName + " because its layout was not found in the shader.");
 				continue;
 			}
 			
@@ -811,7 +811,7 @@ json Material::Serialize() const
 						break;
 					}
 					default:
-						LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its scalar type is not supported for serialization.");
+						//LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its scalar type is not supported for serialization.");
 						break;
 					};
 					break;
@@ -835,7 +835,7 @@ json Material::Serialize() const
 						break;
 					}
 					default:
-						LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its vector type is not supported for serialization.");
+						//LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its vector type is not supported for serialization.");
 						break;
 					};
 					break;
@@ -843,11 +843,11 @@ json Material::Serialize() const
 				case D3D_SVC_STRUCT:
 				{
 					//構造体の中身を保存するには、ShaderVariableに子変数の情報を持たせる必要がある
-					LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because struct type is not supported for serialization.");
+					//LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because struct type is not supported for serialization.");
 					break;
 				}
 				default:
-					LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its type is not supported for serialization.");
+					//LOG_WARNING("Warning: Material::Serialize skipped CBuffer variable " + var.name + " because its type is not supported for serialization.");
 					break;
 				};
 			}

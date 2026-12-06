@@ -44,12 +44,16 @@ void ScriptWatcher::RequestBuild()
 	m_pendingBuild = true;
 	m_buildCv.notify_one(); // ビルドスレッドが待機している可能性があるので通知して起こす
 
-	// ビルド中フラグを立てる
-	m_buildInProgress = true;
+	// ビルド中フラグを立てる。すでにビルド中の場合は何もしない。
+	bool oldValue = m_buildInProgress.exchange(true);
 
-	//　ビルド要求が来たので、ビルド開始コールバックを呼び出す
-	if (m_onBuildStart) {
-		m_onBuildStart();
+	// ビルド要求が来たときに、ビルド開始コールバックを呼び出すのは一度だけにするため、oldValue が false の場合のみ呼び出す。
+	if (!oldValue)
+	{
+		//　ビルド要求が来たので、ビルド開始コールバックを呼び出す
+		if (m_onBuildStart) {
+			m_onBuildStart();
+		}
 	}
 }
 
@@ -200,8 +204,6 @@ void ScriptWatcher::BuildLoop()
 		// ビルド成功時はスクリプトをリロード
 		//LOG_INFO(u8"[ScriptWatcher] ビルド成功。スクリプトをリロードします。");
 
-		// ビルド中フラグを下ろす
-		m_buildInProgress.store(false);
 		// スクリプトリロードのコールバックを呼び出す
 		if (m_running) m_onReloaded();
 	}
@@ -215,6 +217,8 @@ bool ScriptWatcher::BuildProjects()
 			allSuccess = false;
 		}
 	}
+	// ビルド中フラグを下ろす
+	m_buildInProgress.store(false);
 	return allSuccess;
 }
 

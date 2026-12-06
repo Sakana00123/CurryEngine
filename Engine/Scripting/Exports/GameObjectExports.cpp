@@ -127,7 +127,7 @@ ENGINE_API int GameObject_GetComponentIds(uint64_t ownerId, const char* componen
 		}
 		return count; // 見つかったコンポーネントの数を返す
 	}
-	LOG_ERROR("GameObject not found for ownerId: " + std::to_string(ownerId));
+	//LOG_ERROR("GameObject not found for ownerId: " + std::to_string(ownerId));
 	return 0; // オブジェクトが見つからない場合は 0 を返す
 }
 

@@ -11,7 +11,7 @@ public class PlayerController : Behaviour
     public float hoveringForce = 5.0f;
     public Collider? attackCollider;
     public GameObject? attackColliderObject;
-    //public EffekseerEffectComponent? jumpEffect;
+    [SerializeField] float turnSpeed = 5.0f;
     Vector2 prevInput = Vector2.zero;
     int jumpCount = 0;
     int attackCount = 0;
@@ -63,6 +63,7 @@ public class PlayerController : Behaviour
             forward.y = 0f; // 水平方向のみに制限
             Quaternion targetRotation = Quaternion.LookRotation(forward);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.DeltaTime * 5f);
+            //transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.DeltaTime * turnSpeed);
         }
 
         // 接地判定
