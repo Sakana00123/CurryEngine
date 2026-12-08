@@ -113,49 +113,49 @@ namespace CurryEngine
         internal static IInputProvider? Provider { get; set; }
 
         /// <summary>
-        /// 指定したキーが現在押されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したキーが現在押されているかどうかを返します。
         /// </summary>
         /// <param name="code"> 取得したいキーコードを指定します。KeyCode列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したキーが押されていることを示します。falseの場合、指定したキーが押されていないことを示します。</returns>
         public static bool GetKey(KeyCode code) => Provider?.GetKey(code) ?? false;
 
         /// <summary>
-        /// 指定したゲームパッドのボタンが現在押されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したゲームパッドのボタンが現在押されているかどうかを返します。
         /// </summary>
         /// <param name="button"> 取得したいゲームパッドのボタンを指定します。GamepadButton列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したゲームパッドのボタンが押されていることを示します。falseの場合、指定したゲームパッドのボタンが押されていないことを示します。</returns>
         public static bool GetKey(GamepadButton button) => Provider?.GetKey(button) ?? false;
 
         /// <summary>
-        /// 指定したキーが前のフレームで押されていて、現在は離されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したキーが前のフレームで押されていて、現在は離されているかどうかを返します。
         /// </summary>
         /// <param name="code"> 取得したいキーコードを指定します。KeyCode列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したキーが離されていることを示します。falseの場合、指定したキーが押されていることを示します。</returns>
         public static bool GetKeyUp(KeyCode code) => Provider?.GetKeyUp(code) ?? false;
 
         /// <summary>
-        /// 指定したゲームパッドのボタンが前のフレームで押されていて、現在は離されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したゲームパッドのボタンが前のフレームで押されていて、現在は離されているかどうかを返します。
         /// </summary>
         /// <param name="button"> 取得したいゲームパッドのボタンを指定します。GamepadButton列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したゲームパッドのボタンが離されていることを示します。falseの場合、指定したゲームパッドのボタンが押されていることを示します。</returns>
         public static bool GetKeyUp(GamepadButton button) => Provider?.GetKeyUp(button) ?? false;
 
         /// <summary>
-        /// 指定したキーが前のフレームで離されていて、現在は押されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したキーが前のフレームで離されていて、現在は押されているかどうかを返します。
         /// </summary>
         /// <param name="code"> 取得したいキーコードを指定します。KeyCode列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したキーが押されていることを示します。falseの場合、指定したキーが押されていないことを示します。</returns>
         public static bool GetKeyDown(KeyCode code) => Provider?.GetKeyDown(code) ?? false;
 
         /// <summary>
-        /// 指定したゲームパッドのボタンが前のフレームで離されていて、現在は押されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したゲームパッドのボタンが前のフレームで離されていて、現在は押されているかどうかを返します。
         /// </summary>
         /// <param name="button"> 取得したいゲームパッドのボタンを指定します。GamepadButton列挙型の値を使用します。</param>
         /// <returns> trueの場合、指定したゲームパッドのボタンが押されていることを示します。falseの場合、指定したゲームパッドのボタンが押されていないことを示します。</returns>
         public static bool GetKeyDown(GamepadButton button) => Provider?.GetKeyDown(button) ?? false;
 
         /// <summary>
-        /// 指定したアクションキーが現在押されているかどうかを返します。Providerがnullの場合はfalseを返します。
+        /// 指定したアクションキーが現在押されているかどうかを返します。
         /// </summary>
         /// <param name="action"> 取得したいアクションキーの名前を指定します。InputManagerで定義されたアクションキーを指定します。</param>
         /// <returns> trueの場合、指定したアクションキーが押されていることを示します。falseの場合、指定したアクションキーが押されていないことを示します。</returns>
@@ -197,6 +197,30 @@ namespace CurryEngine
         /// 現在のマウスの移動量を取得します。前のフレームからの変化量を表し、スクリーン座標系で表されます。左方向への移動は負の値、右方向への移動は正の値、上方向への移動は負の値、下方向への移動は正の値となります。
         /// </summary>
         public static Vector2 MouseDelta => Provider?.MouseDelta ?? Vector2.zero;
+
+        /// <summary>
+        /// カーソルがウィンドウのフォーカスを取得したときに自動的にロックされるかどうかを設定します。trueの場合、ウィンドウがフォーカスを取得するとカーソルが自動的にロックされます。falseの場合、カーソルは自動的にロックされません。
+        /// </summary>
+        /// <param name="shouldLock"> trueの場合、カーソルを自動的にロックするように設定します。falseの場合、カーソルの自動ロックを解除します。</param>
+        public static void SetShouldLockCursorOnFocus(bool shouldLock)
+        {
+            Provider?.SetShouldLockCursorOnFocus(shouldLock);
+        }
+
+        /// <summary>
+        /// カーソルのロック状態を設定します。
+        /// </summary>
+        /// <param name="locked"> カーソルをロックするかどうかを指定します。trueの場合、カーソルは画面中央に固定されます。falseの場合、カーソルは自由に動かせます。</param>
+        /// <param name="changeVisibility"> カーソルの表示状態も変更するかどうかを指定します。trueの場合、カーソルの表示状態も変更されます。falseの場合、カーソルの表示状態は変更されません。</param>
+        public static void SetCursorLockState(bool locked, bool changeVisibility = true)
+        {
+            Provider?.SetCursorLockState(locked, changeVisibility);
+        }
+
+        /// <summary>
+        /// 現在のカーソルのロック状態を取得します。trueの場合、カーソルは画面中央に固定され、マウスの移動はゲーム内の視点操作などに使用されます。falseの場合、カーソルは自由に動かせます。
+        /// </summary>
+        public static bool IsCursorLocked => Provider?.IsCursorLocked ?? false;
 
     }
 }

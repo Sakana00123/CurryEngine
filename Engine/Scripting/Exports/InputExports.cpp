@@ -141,6 +141,11 @@ ENGINE_API float Input_GetMouseScrollDeltaX()
 
 // ================= カーソル制御 =================
 
+ENGINE_API void Input_SetShouldLockCursorOnFocus(bool lock)
+{
+	InputSystem::SetShouldLockCursorOnFocus(lock);
+}
+
 ENGINE_API void Input_SetCursorLock(bool lock, bool changeVisible)
 {
 	InputSystem::SetCursorLock(lock, changeVisible);

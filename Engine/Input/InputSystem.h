@@ -35,10 +35,10 @@ enum class InputDevice { Keybord, Mouse, GamePad };
 class InputKey
 {
 protected:
-	int vKey;                 //!< バーチャルキーコード（またはボタン/入力の識別子）
-	float pressTime;          //!< 現在フレームまでの押下時間（秒）。0なら未押下
-	float oldPressTime;       //!< 前フレームまでの押下時間（秒）
-	InputDevice deviceType;   //!< この入力のデバイス種別
+	int vKey;                 // バーチャルキーコード（またはボタン/入力の識別子）
+	float pressTime;          // 現在フレームまでの押下時間（秒）。0なら未押下
+	float oldPressTime;       // 前フレームまでの押下時間（秒）
+	InputDevice deviceType;   // この入力のデバイス種別
 public:
 	/**
 	 * @brief コンストラクタ。
@@ -159,7 +159,7 @@ enum class Axis { X, Y };
  */
 class GamePad : public InputKey
 {
-	KeyType keyType; //!< ボタンかトリガーかの種別
+	KeyType keyType; // ボタンかトリガーかの種別
 public:
 	/**
 	 * @brief コンストラクタ。
@@ -221,10 +221,10 @@ enum class Direction { Up, Left, Down, Right, None };
 class InputSystem
 {
 private:
-	static inline std::map<std::string, std::vector<std::unique_ptr<InputKey>>> inputKeys; //!< アクション名→入力キー集合
-	static inline std::unique_ptr<InputKey> directionKeys[DIRECTION_SET_MAX][DIRECTION_KEY_NUM]; //!< 方向入力（上下左右）のキーセット
-	static inline std::unordered_map<int, InputKey*> vKeyMap; //!< バーチャルキーコード→InputKey のマッピング（スクリプト用）
-	static inline std::vector<std::unique_ptr<InputKey>> rawKeys; //!< 仮想キーコードで登録された全キーの集合（スクリプト用）
+	static inline std::map<std::string, std::vector<std::unique_ptr<InputKey>>> inputKeys; // アクション名→入力キー集合
+	static inline std::unique_ptr<InputKey> directionKeys[DIRECTION_SET_MAX][DIRECTION_KEY_NUM]; // 方向入力（上下左右）のキーセット
+	static inline std::unordered_map<int, InputKey*> vKeyMap; // バーチャルキーコード→InputKey のマッピング（スクリプト用）
+	static inline std::vector<std::unique_ptr<InputKey>> rawKeys; // 仮想キーコードで登録された全キーの集合（スクリプト用）
 #if 0
 	static inline std::vector<std::unique_ptr<InputKey>> navigationKeys[DIRECTION_KEY_NUM];
 #endif // 0
@@ -245,6 +245,11 @@ public:
 	 * @brief 終了処理。
 	 */
 	static void Finalize();
+
+	/**
+	 * @brief 入力状態をリセットします。
+	 */
+	static void ResetInputState();
 
 	/**
 	 * @brief 入力設定をロードします。
@@ -397,6 +402,18 @@ public:
 	static float GetWheelDelta();
 
 	/**
+	 * @brief フォーカス時にカーソルをロックするかを設定します。
+	 * @param lock true の場合、フォーカス時にカーソルをロック
+	 */
+	static void SetShouldLockCursorOnFocus(bool lock) { shouldLockCursorOnFocus = lock; }
+
+	/**
+	 * @brief ウィンドウのフォーカス状態が変化したときに呼び出されます。（内部用）
+	 * @param focused フォーカスを得た場合は true、失った場合は false
+	 */
+	static void OnFocus(bool focused);
+
+	/**
 	 * @brief カーソルのロック状態を設定します。
 	 * @param lock ロックするか
 	 * @param changeVisible true の場合、表示状態も合わせて変更
@@ -429,7 +446,7 @@ private:
 	}
 
 private:
-	static inline InputDevice activeDevice = InputDevice::Keybord; //!< 最後に操作されたデバイス
+	static inline InputDevice activeDevice = InputDevice::Keybord; // 最後に操作されたデバイス
 public:
 	/**
 	 * @brief ゲームパッドが接続されているか。
@@ -460,24 +477,33 @@ private:
 	 */
 	static XINPUT_STATE GetXInputState() { return state; }
 private:
-	static inline float m_axis[2][2]; //!< スティック軸値 [Side][Axis]
-	static inline XINPUT_STATE state; //!< XInput の生状態
-	static inline DeadZoneMode deadZoneMode = DeadZoneMode::Circular; //!< デッドゾーン処理モード
-	static inline int					slot = 0; //!< 使用するコントローラのスロット番号
+	static inline float m_axis[2][2]; // スティック軸値 [Side][Axis]
+	static inline XINPUT_STATE state; // XInput の生状態
+	static inline DeadZoneMode deadZoneMode = DeadZoneMode::Circular; // デッドゾーン処理モード
+	static inline int					slot = 0; // 使用するコントローラのスロット番号
 private:
-	static inline int				mousePositionX[2]; //!< [0]=現在, [1]=前回
-	static inline int				mousePositionY[2]; //!< [0]=現在, [1]=前回
-	static inline float wheelDelta;                //!< マウスホイールのデルタ
+	static inline int				mousePositionX[2]; // [0]=現在, [1]=前回
+	static inline int				mousePositionY[2]; // [0]=現在, [1]=前回
+	static inline float wheelDelta;                // マウスホイールのデルタ
 public:
-	static inline WPARAM inputChar{};     //!< 最新の文字入力（WM_CHAR）
-	static inline WPARAM inputKeyDown{};  //!< 最新のキー押下（WM_KEYDOWN）
-	static inline std::wstring inputString{}; //!< フレーム中に入力された文字列
-	static inline std::string keyString{};   //!< フレーム中に押下されたキーの名称
+	static inline WPARAM inputChar{};     // 最新の文字入力（WM_CHAR）
+	static inline WPARAM inputKeyDown{};  // 最新のキー押下（WM_KEYDOWN）
+	static inline std::wstring inputString{}; // フレーム中に入力された文字列
+	static inline std::string keyString{};   // フレーム中に押下されたキーの名称
 private:
-	static inline bool isGamePadConnected = false; //!< ゲームパッド接続状態
+	static inline bool isGamePadConnected = false; // ゲームパッド接続状態
 	
 private:
-	static inline bool cursolLock = false;   //!< カーソルロック状態
-	static inline bool cursolVisible = true; //!< カーソル表示状態
-	static inline bool inputEnabled = true;   //!< 入力有効状態
+	static inline bool shouldLockCursorOnFocus = false; // フォーカス時にカーソルをロックするか
+	static inline bool cursolLock = false;   // 現在カーソルがロックされているか
+	static inline bool cursolVisible = true; // カーソル表示状態
+	static inline bool inputEnabled = true;   // 入力有効状態
+
+private:
+	static inline int rawDeltaX = 0;   // ロック中のRaw Input累積移動量（フレーム内）
+	static inline int rawDeltaY = 0;
+	static inline RECT clipRect{};      // 現在適用中のClipCursor矩形（スクリーン座標）
+	static inline bool clipped = false;     // ClipCursorが適用中かどうか
+	static void UpdateCursorClip();     // ロック状態/フォーカスに応じてClipCursorを適用・解除
+	static void ReleaseCursorClip();
 };

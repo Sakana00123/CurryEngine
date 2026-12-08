@@ -227,12 +227,45 @@ void InputSystem::Initialize()
 
 	// ファイルに保存されているキー設定を読み込む
 	LoadInputSettings();
+
+	// RawInputの初期化
+	RAWINPUTDEVICE rid{};
+	rid.usUsagePage = 0x01; // HID_USAGE_PAGE_GENERIC
+	rid.usUsage = 0x02;     // HID_USAGE_GENERIC_MOUSE
+	rid.dwFlags = 0;
+	rid.hwndTarget = Graphics::GetHwnd();
+	RegisterRawInputDevices(&rid, 1, sizeof(rid));
 }
 
 //終了化
 void InputSystem::Finalize()
 {
 	SaveInputSettings();
+}
+
+void InputSystem::ResetInputState()
+{
+	// 全キーの押下時間をリセット
+	for (auto& [action, keys] : inputKeys)
+	{
+		for (auto& key : keys)
+		{
+			key->Update(0.f); // Updateで押下時間を更新するため、0秒経過として呼び出す
+		}
+	}
+	for (auto& key : rawKeys)
+	{
+		key->Update(0.f);
+	}
+	for (auto& keys : directionKeys) {
+		for (auto& key : keys) {
+			key->Update(0.f);
+		}
+	}
+
+	// マウスカーソルのロックを解除
+	SetShouldLockCursorOnFocus(false);
+	SetCursorLock(false);
 }
 
 void InputSystem::LoadInputSettings()
@@ -387,6 +420,10 @@ void InputSystem::Update(float elapsedTime)
 			key->Update(elapsedTime);
 		}
 	}
+
+	// カーソルのロック状態を更新
+	UpdateCursorClip();
+
 	// カーソル位置の取得
 	POINT cursor;
 	::GetCursorPos(&cursor);
@@ -397,6 +434,8 @@ void InputSystem::Update(float elapsedTime)
 	mousePositionY[1] = mousePositionY[0];
 #ifdef USE_IMGUI
 //#if 0
+
+	// ImGuiの座標系に変換して座標を更新
 	float x, y;
 	Graphics::GetScreenSize(x, y);
 	float left, top, right, bottom;
@@ -450,6 +489,7 @@ void InputSystem::EndFrame()
 	inputString.clear();
 	keyString.clear();
 	wheelDelta = 0.f;
+	rawDeltaX = rawDeltaY = 0;
 }
 
 LRESULT InputSystem::HandleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -470,6 +510,19 @@ LRESULT InputSystem::HandleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
 	case WM_MOUSEWHEEL:
 	{
 		wheelDelta += static_cast<float>(GET_WHEEL_DELTA_WPARAM(wParam)) / static_cast<float>(WHEEL_DELTA);
+		break;
+	}
+	case WM_INPUT:
+	{
+		if (!cursolLock) break;            // ロック外は無視
+		RAWINPUT raw{};
+		UINT size = sizeof(raw);
+		if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT,
+			&raw, &size, sizeof(RAWINPUTHEADER)) == static_cast<UINT>(-1)) break;
+		if (raw.header.dwType != RIM_TYPEMOUSE) break;
+		if (raw.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE) break; // 絶対座標は今回は取らない
+		rawDeltaX += raw.data.mouse.lLastX;
+		rawDeltaY += raw.data.mouse.lLastY;
 		break;
 	}
 	default:
@@ -616,8 +669,16 @@ Direction InputSystem::GetAxisDirection()
 
 void InputSystem::GetMouseDelta(int& x, int& y)
 {
-	x = mousePositionX[0] - mousePositionX[1];
-	y = mousePositionY[0] - mousePositionY[1];
+	if (cursolLock)
+	{
+		x = rawDeltaX;
+		y = rawDeltaY;
+	}
+	else
+	{
+		x = mousePositionX[0] - mousePositionX[1];
+		y = mousePositionY[0] - mousePositionY[1];
+	}
 }
 
 int InputSystem::GetMousePositionX()
@@ -656,9 +717,26 @@ float InputSystem::GetWheelDelta()
 	return wheelDelta;
 }
 
+void InputSystem::OnFocus(bool focused)
+{
+	if (!focused)
+	{
+		// フォーカスを失った場合、カーソルのロックを解除
+		SetCursorLock(false);
+	}
+	else
+	{
+		// フォーカスを得た場合、カーソルのロック状態を復元
+		if (shouldLockCursorOnFocus)
+			SetCursorLock(true);
+	}
+}
+
 void InputSystem::SetCursorLock(bool lock, bool changeVisible)
 {
 	cursolLock = lock;
+	rawDeltaX = rawDeltaY = 0;
+	UpdateCursorClip();                 // lock=trueで適用、falseで解除
 	if (changeVisible)
 		SetCursorVisible(!lock);
 }
@@ -671,4 +749,44 @@ bool InputSystem::IsCursorLock()
 bool InputSystem::IsCursorVisible()
 {
 	return cursolVisible;
+}
+
+void InputSystem::UpdateCursorClip()
+{
+	HWND hwnd = Graphics::GetHwnd();
+	if (!cursolLock || GetForegroundWindow() != hwnd)
+	{
+		ReleaseCursorClip();
+		return;
+	}
+
+	POINT c;
+#ifdef USE_IMGUI
+	float l, t, r, b;
+	Graphics::GetScreenRect(l, t, r, b);   // Updateの変換式から、クライアント座標と判断
+	c.x = static_cast<LONG>((l + r) * 0.5f);
+	c.y = static_cast<LONG>((t + b) * 0.5f);
+#else
+	RECT rc; GetClientRect(hwnd, &rc);
+	c.x = (rc.left + rc.right) / 2;
+	c.y = (rc.top + rc.bottom) / 2;
+#endif
+	ClientToScreen(hwnd, &c);
+
+	RECT clip{ c.x, c.y, c.x + 1, c.y + 1 };
+	if (!clipped || !EqualRect(&clip, &clipRect))
+	{
+		ClipCursor(&clip);
+		clipRect = clip;
+		clipped = true;
+	}
+}
+
+void InputSystem::ReleaseCursorClip()
+{
+	if (clipped)
+	{
+		ClipCursor(nullptr);
+		clipped = false;
+	}
 }

@@ -70,8 +70,10 @@ internal static partial class NativeMethods
     //[LibraryImport(Dll)] internal static partial int Input_GetGamepadButton(int gamepadIndex, int button);
 
     [LibraryImport(Dll)]
-    [return: MarshalAs(UnmanagedType.I1)]
-    internal static partial bool Input_SetCursorLock(int cursorLock, int changeVisible);
+    internal static partial void Input_SetShouldLockCursorOnFocus([MarshalAs(UnmanagedType.I1)] bool shouldLock);
+
+    [LibraryImport(Dll)]
+    internal static partial void Input_SetCursorLock([MarshalAs(UnmanagedType.I1)] bool cursorLock, [MarshalAs(UnmanagedType.I1)] bool changeVisible);
 
     [LibraryImport(Dll)]
     [return: MarshalAs(UnmanagedType.I1)]

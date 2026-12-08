@@ -124,5 +124,25 @@ namespace CurryEngine.Runtime
             }
         }
 
+        public void SetShouldLockCursorOnFocus(bool shouldLock)
+        {
+            // NativeMethods (P/Invoke) 経由で C++ 側のカーソルロック状態を設定する
+            NativeMethods.Input_SetShouldLockCursorOnFocus(shouldLock);
+        }
+
+        public void SetCursorLockState(bool locked, bool changeVisibility = true)
+        {
+            // NativeMethods (P/Invoke) 経由で C++ 側のカーソルロック状態を設定する
+            NativeMethods.Input_SetCursorLock(locked, changeVisibility);
+        }
+
+        public bool IsCursorLocked
+        {
+            get
+            {
+                // NativeMethods (P/Invoke) 経由で C++ 側のカーソルロック状態を取得する
+                return NativeMethods.Input_GetCursorLock();
+            }
+        }
     }
 }

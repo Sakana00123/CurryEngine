@@ -74,5 +74,24 @@ namespace CurryEngine.Interfaces
         /// マウスの前回フレームからの移動量を取得します。
         /// </summary>
         public Vector2 MouseDelta { get; }
+
+        /// <summary>
+        /// マウスカーソルのロック状態を設定するかどうかを指定します。trueの場合、アプリケーションがフォーカスを持つときにカーソルがロックされます。falseの場合、カーソルはロックされません。
+        /// </summary>
+        /// <param name="shouldLock"> trueの場合、カーソルをロックするように設定します。falseの場合、カーソルのロックを解除します。</param>
+        public void SetShouldLockCursorOnFocus(bool shouldLock);
+
+        /// <summary>
+        /// マウスカーソルのロック状態を設定します。ロック状態を変更する場合、changeVisibilityパラメータに応じてカーソルの可視性も変更されます。
+        /// </summary>
+        /// <param name="locked"> trueの場合、カーソルをロックし、falseの場合はロックを解除します。</param>
+        /// <param name="changeVisibility"> trueの場合、カーソルの可視性も変更します。falseの場合は可視性を変更しません。</param>
+        public void SetCursorLockState(bool locked, bool changeVisibility = true);
+
+        /// <summary>
+        /// 現在のカーソルのロック状態を取得します。trueの場合、カーソルはロックされており、falseの場合はロックされていません。
+        /// </summary>
+        public bool IsCursorLocked { get; }
+
     }
 }

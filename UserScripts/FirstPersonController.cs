@@ -24,6 +24,9 @@ public class FirstPersonController : Behaviour
     {
         animator = GetComponent<Animator>();
         characterController = GetComponent<CharacterController>();
+
+        // カーソルを非表示にしてロックする
+        Input.SetShouldLockCursorOnFocus(true);
     }
 
     // Update is called once per frame

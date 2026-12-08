@@ -4,6 +4,10 @@
 #include "Engine/Scenes/Scene.h"
 #include "Engine/Rendering/Pipeline/RenderContext.h"
 #include <Engine\Rendering\Pipeline\Graphics.h>
+#include <Engine\Input\InputSystem.h>
+
+#include <imgui_internal.h>
+#include "Engine/Scenes/SceneManager.h"
 
 namespace CurryEngine
 {
@@ -11,6 +15,7 @@ namespace CurryEngine
 	{
 		ZoneScopedN("GameViewWindow::Draw");
 		ImGui::Begin("Game");
+		auto id = ImGui::GetCurrentWindow()->ID; // 現在のウィンドウのIDを取得
 		const float targetAspect = 16.0f / 9.0f;
 		ImVec2 avail = ImGui::GetContentRegionAvail();
 		ImVec2 displaySize;
@@ -54,8 +59,10 @@ namespace CurryEngine
 
 		ImGui::Image(srv, displaySize);
 
+		bool oldIsGameWindowFocused = isGameWindowFocused; // 前回のフォーカス状態を保存
+
 		// ImGui::Imageの表示矩形を取得し、設定
-		if (ImGui::IsWindowHovered())
+		if (GImGui && GImGui->NavWindow && GImGui->NavWindow->ID == id && SceneManager::state == SceneManager::State::Playing)
 		{
 			ImVec2 imageMin = ImGui::GetItemRectMin(); // 左上スクリーン座標
 			ImVec2 imageMax = ImGui::GetItemRectMax(); // 右下スクリーン座標
@@ -74,7 +81,14 @@ namespace CurryEngine
 		else {
 			isGameWindowFocused = false;
 		}
+		if (ImGui::IsKeyDown(ImGuiKey_Escape)) {
+			isGameWindowFocused = false; // ESCキーでフォーカスを外す
+			ImGui::SetWindowFocus(nullptr); // ImGuiのフォーカスも外す
+		}
 
+		if (oldIsGameWindowFocused != isGameWindowFocused) {
+			InputSystem::OnFocus(isGameWindowFocused); // フォーカス状態が変化した場合にInputSystemに通知
+		}
 		ImGui::End();
 	}
 }
