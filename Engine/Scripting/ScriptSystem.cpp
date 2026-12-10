@@ -878,6 +878,22 @@ static const TriggerInfoDto& ConvertTriggerInfoToPrimitiveData(const TriggerInfo
 	return dto;
 }
 
+static const ControllerColliderHitInfoDto& ConvertControllerColliderHitInfoToPrimitiveData(const ControllerColliderHitInfo& info)
+{
+	// ControllerColliderHitInfo をスクリプト側で扱いやすい形式に変換する
+	ControllerColliderHitInfoDto dto{};
+	dto.selfId = info.self ? info.self->GetId().Value() : 0;
+	dto.otherId = info.other ? info.other->GetId().Value() : 0;
+	dto.otherColliderId = info.otherCollider ? info.otherCollider->GetId().Value() : 0;
+	dto.pointX = info.point.x;
+	dto.pointY = info.point.y;
+	dto.pointZ = info.point.z;
+	dto.normalX = info.normal.x;
+	dto.normalY = info.normal.y;
+	dto.normalZ = info.normal.z;
+	return dto;
+}
+
 void ScriptSystem::OnCollisionEnterScript(void* gcHandle, const CollisionInfo& info)
 {
 	if (!s_scriptHost || !gcHandle) return;
@@ -918,6 +934,13 @@ void ScriptSystem::OnTriggerExitScript(void* gcHandle, const TriggerInfo& info)
 	if (!s_scriptHost || !gcHandle) return;
 	TriggerInfoDto dto = ConvertTriggerInfoToPrimitiveData(info);
 	s_scriptHost->GetCallbacks().OnTriggerExit(gcHandle, &dto);
+}
+
+void ScriptSystem::OnControllerColliderHitScript(void* gcHandle, const ControllerColliderHitInfo& info)
+{
+	if (!s_scriptHost || !gcHandle) return;
+	ControllerColliderHitInfoDto dto = ConvertControllerColliderHitInfoToPrimitiveData(info);
+	s_scriptHost->GetCallbacks().OnControllerColliderHit(gcHandle, &dto);
 }
 
 std::vector<std::string> ScriptSystem::GetRegisteredScriptNames()

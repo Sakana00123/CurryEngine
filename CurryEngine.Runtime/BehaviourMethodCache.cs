@@ -17,7 +17,8 @@ internal static class BehaviourMethodCache
         MethodInfo? OnCollisionExit,
         MethodInfo? OnTriggerEnter,
         MethodInfo? OnTriggerStay,
-        MethodInfo? OnTriggerExit
+        MethodInfo? OnTriggerExit,
+        MethodInfo? OnControllerColliderHit
     );
 
     private static readonly Dictionary<Type, MethodSet> s_cache = new();
@@ -43,7 +44,8 @@ internal static class BehaviourMethodCache
             Lookup(type, nameof(Behaviour.OnCollisionExit)),
             Lookup(type, nameof(Behaviour.OnTriggerEnter)),
             Lookup(type, nameof(Behaviour.OnTriggerStay)),
-            Lookup(type, nameof(Behaviour.OnTriggerExit))
+            Lookup(type, nameof(Behaviour.OnTriggerExit)),
+            Lookup(type, nameof(Behaviour.OnControllerColliderHit))
         );
         s_cache[type] = set;
         return set;

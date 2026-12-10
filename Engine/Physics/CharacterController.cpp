@@ -1,7 +1,29 @@
 #include "pch.h"
 #include "CharacterController.h"
+#include "Engine/Core/GameObject.h"
 
 REGISTER_COMPONENT_WITH_ATTRIBUTES(CharacterController, "Physics", ComponentAttributes::ExecuteInEditMode, {})
+
+void CharacterControllerCallback::onShapeHit(const physx::PxControllerShapeHit& hit)
+{
+	auto* gameObject = controller->GetOwner();
+	if (!controller || !gameObject)
+		return;
+
+    ControllerColliderHitInfo hitInfo;
+    hitInfo.self = gameObject;
+	auto otherTransform = reinterpret_cast<Transform*>(hit.shape->getActor()->userData);
+	hitInfo.other = otherTransform ? otherTransform->GetOwner() : nullptr;
+    hitInfo.otherCollider = reinterpret_cast<Collider*>(hit.shape->userData);
+    hitInfo.point = Vector3(hit.worldPos.x, hit.worldPos.y, hit.worldPos.z);
+    hitInfo.normal = Vector3(hit.worldNormal.x, hit.worldNormal.y, hit.worldNormal.z);
+
+    // キャラクターコントローラーの衝突イベントを登録しているコンポーネントに通知する
+    for (auto* callback : gameObject->GetComponents<IControllerColliderHitEventCallback>())
+    {
+        callback->OnControllerColliderHit(hitInfo);
+    }
+}
 
 void CharacterController::OnEnable()
 {
@@ -41,6 +63,11 @@ void CharacterController::FixedUpdate(float fixedDeltaTime)
         SyncWithPhysics();
         m_needSync = false;
     }
+}
+
+CharacterControllerCallback* CharacterController::GetCallback()
+{
+    return &callback;
 }
 
 void CharacterController::SyncWithPhysics()

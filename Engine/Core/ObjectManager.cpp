@@ -41,6 +41,7 @@
 #include "Engine/EditorConfig/EditorConfigManager.h"
 #include "Engine/EditorConfig/IEditorConfig.h"
 #include "Engine/EditorConfig/SceneViewConfig.h"
+#include <Engine\Physics\Rigidbody.h>
 
 
 ObjectManager::ObjectManager(Scene* scene) : scene(scene), selectNode(nullptr), inspectorNode(nullptr)
@@ -1391,7 +1392,7 @@ GameObject* ObjectManager::Instantiate(const json& j)
 		}
 	}
 
-	// リフレクションプロパティ内の ObjectId の差し替え（Fixup）
+	// リフレクションプロパティ内の ObjectId の差し替え
 	for (GameObject* obj : targets)
 	{
 		auto replaceObjectIds = [&](Object* targetObj) {
@@ -1435,12 +1436,24 @@ GameObject* ObjectManager::Instantiate(const json& j)
 	}
 
 	// 生成したコンポーネントを即時にキャッシュに登録
+	bool hasPhysicsComponent = false;
 	for (GameObject* obj : targets)
 	{
 		for (const auto& comp : obj->GetAllComponents())
 		{
 			componentCacheMap[comp->GetId()] = comp;
+			if (dynamic_cast<Rigidbody*>(comp.get())) {
+				hasPhysicsComponent = true;
+			}
+			if (std::is_base_of<Collider, std::remove_pointer_t<std::remove_reference_t<decltype(*comp.get())>>>::value) // Colliderを継承している場合
+			{
+				hasPhysicsComponent = true;
+			}
 		}
+	}
+	if (hasPhysicsComponent)
+	{
+		Physics::FlushPendingRegistrations();
 	}
 
 	return rootObject;

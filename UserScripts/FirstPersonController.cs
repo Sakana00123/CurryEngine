@@ -11,6 +11,9 @@ public class FirstPersonController : Behaviour
     public float jumpForce = 60.0f;
     public int maxJumpCount = 2;
 
+    [SerializeField] Transform launchPoint;
+    [SerializeField] PrefabReference projectilePrefab;
+
     Animator? animator;
     Vector2 prevInput = Vector2.zero;
     private float rotationX = 0.0f;
@@ -208,5 +211,27 @@ public class FirstPersonController : Behaviour
         {
             prevInput = input;
         }
+
+
+        // 攻撃
+        {
+            if (Input.GetKeyDown(KeyCode.MouseLeft))
+            {
+                if (projectilePrefab && launchPoint != null)
+                {
+                    GameObject projectile = Instantiate(projectilePrefab);
+                    projectile.transform.position = launchPoint.position;
+                    projectile.transform.rotation = launchPoint.rotation;
+                    if (projectile.TryGetComponent<Rigidbody>(out Rigidbody projectileRigidbody))
+                    {
+                        float launchForce = 0.5f; // 発射力を調整
+                        Vector3 launchDirection = launchPoint.forward; // 発射方向を調整
+                        projectileRigidbody.AddForce(launchDirection * launchForce, ForceMode.Impulse);
+                    }
+                }
+            }
+        }
+
+
     }
 }

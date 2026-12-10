@@ -38,6 +38,19 @@ public struct Trigger
     public ulong otherColliderId;   // トリガーに入った相手のコライダー
 }
 
+/// <summary>
+/// コントローラーの衝突情報を表す構造体。
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+public struct ControllerColliderHit
+{
+    public ulong thisOwnerId;        // 衝突した自分のオーナーのID
+    public ulong otherOwnerId;      // 衝突した相手のオーナーのID
+    public ulong otherColliderId;   // 衝突した相手のコライダーのID
+    public Vector3 point;           // 衝突した位置
+    public Vector3 normal;          // 衝突した面の法線ベクトル
+}
+
 
 [StructLayout(LayoutKind.Sequential)]
 public struct RaycastHit

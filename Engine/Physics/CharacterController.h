@@ -2,6 +2,23 @@
 #include "Engine/Core/Component.h"
 #include "Engine/Physics/Physics.h"
 
+/** @brief キャラクターコントローラーのコールバックを処理するクラス */
+class CharacterControllerCallback : public physx::PxUserControllerHitReport
+{
+public:
+	CharacterControllerCallback(class CharacterController* controller) : controller(controller) {}
+
+
+	void onShapeHit(const physx::PxControllerShapeHit& hit) override;
+
+	void onControllerHit(const physx::PxControllersHit& hit) override {}
+
+	void onObstacleHit(const physx::PxControllerObstacleHit& hit) override {}
+
+private:
+	class CharacterController* controller = nullptr;
+};
+
 
 class CharacterController : public Component
 {
@@ -16,6 +33,9 @@ public:
 	void OnTransformChanged() override;
 
 	void FixedUpdate(float fixedDeltaTime) override;
+
+	/** @brief キャラクターコントローラーのコールバックを取得する。*/
+	CharacterControllerCallback* GetCallback();
 
 	/** @brief 物理エンジンの状態と同期する。*/
 	void SyncWithPhysics();
@@ -76,6 +96,8 @@ private:
 	void ReleaseController();
 
 	CharacterControllerHandle controllerHandle = 0;
+
+	CharacterControllerCallback callback{ this };
 
 	void MarkNeedSync() { m_needSync = true; }
 	bool m_needSync = false; // 物理エンジンとの状態同期が必要か

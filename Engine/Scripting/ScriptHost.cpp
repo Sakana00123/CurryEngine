@@ -178,6 +178,9 @@ bool ScriptHost::Initialize(const std::string& scriptAssemblyPath)
 	load(m_callbacks.OnTriggerExit, engineRuntimeDll, scriptBridgeType,
 		L"OnTriggerExitScript");
 
+	load(m_callbacks.OnControllerColliderHit, engineRuntimeDll, scriptBridgeType,
+		L"OnControllerColliderHitScript");
+
 
 	// 初期化関数を呼び出し
 	return m_initFunc(scriptAssemblyPath.c_str()) != 0;

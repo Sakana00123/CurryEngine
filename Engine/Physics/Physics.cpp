@@ -3158,6 +3158,7 @@ CharacterControllerHandle Physics::CreateCharacterController(CharacterController
 	desc.contactOffset = characterController->GetContactOffset();
 	desc.slopeLimit = std::max(0.0f, std::cos(radians));
 	desc.climbingMode = physx::PxCapsuleClimbingMode::eCONSTRAINED;
+	desc.reportCallback = characterController->GetCallback(); // CharacterControllerのコールバックを設定
 
 	const Vector3 foot = transform->GetWorldPosition();
 	const float footToCenter =

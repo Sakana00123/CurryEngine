@@ -17,6 +17,7 @@ using ManagedReloadFunc = void* (__stdcall*)(void* gcHandle, uint64_t ownerId, u
 using ManagedScriptCallbackFunc = void(__stdcall*)(void* gcHandle);
 using ManagedCollisionCallbackFunc = void(__stdcall*)(void* gcHandle, CollisionInfoDto* info);
 using ManagedTriggerCallbackFunc = void(__stdcall*)(void* gcHandle, TriggerInfoDto* info);
+using ManagedControllerColliderHitCallbackFunc = void(__stdcall*)(void* gcHandle, ControllerColliderHitInfoDto* info);
 using ManagedGetFieldsJsonFunc = void* (__stdcall*)(void* gcHandle);
 using ManagedGetFieldFunc = void* (__stdcall*)(void* gcHandle, const char* fieldName);
 using ManagedSetFieldFunc = void(__stdcall*)(void* gcHandle, const char* fieldName, const char* value);
@@ -60,7 +61,7 @@ struct ScriptCallbacks
 	ManagedTriggerCallbackFunc OnTriggerEnter = nullptr;
 	ManagedTriggerCallbackFunc OnTriggerStay = nullptr;
 	ManagedTriggerCallbackFunc OnTriggerExit = nullptr;
-
+	ManagedControllerColliderHitCallbackFunc OnControllerColliderHit = nullptr;
 
 
 

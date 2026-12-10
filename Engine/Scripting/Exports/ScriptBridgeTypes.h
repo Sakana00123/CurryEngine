@@ -1,7 +1,7 @@
 #pragma once
 #include "Engine/Physics/Physics.h"
 
-/** @brief CollisionInfoDto を表す構造体です。 */
+/** @brief データ転送用のコライダーとの衝突情報 */
 struct CollisionInfoDto
 {
 	uint64_t selfId; // 自身のGameObjectのID
@@ -30,7 +30,7 @@ struct CollisionInfoDto
 	} contacts[MAX_CONTACTS_PER_PAIR];
 };
 
-/** @brief TriggerInfoDto を表す構造体です。 */
+/** @brief データ転送用のトリガーとの衝突情報 */
 struct TriggerInfoDto
 {
 	uint64_t selfId; // 自身のGameObjectのID
@@ -39,15 +39,28 @@ struct TriggerInfoDto
 	uint64_t otherColliderId; // トリガー相手のColliderのID(トリガーイベントが発生したColliderのID)
 };
 
-// スクリプトクラスのプロパティの説明
-/** @brief ScriptPropertyDesc を表す構造体です。 */
+/** @brief データ転送用のコントローラーとの衝突情報 */
+struct ControllerColliderHitInfoDto
+{
+	uint64_t selfId; // 自身のGameObjectのID
+	uint64_t otherId; // 衝突相手のGameObjectのID
+	uint64_t otherColliderId; // 衝突相手のColliderのID(衝突イベントが発生したColliderのID)
+	float pointX; // 衝突点の位置のX成分
+	float pointY; // 衝突点の位置のY成分
+	float pointZ; // 衝突点の位置のZ成分
+	float normalX; // 衝突面の法線ベクトルのX成分
+	float normalY; // 衝突面の法線ベクトルのY成分
+	float normalZ; // 衝突面の法線ベクトルのZ成分
+};
+
+/** @brief スクリプトクラスのプロパティの情報 */
 struct ScriptPropertyDesc
 {
 	const char* name;
 	const char* type;
 };
 
-/** @brief ScriptClassDesc を表す構造体です。 */
+/** @brief スクリプトクラスの情報 */
 struct ScriptClassDesc
 {
 	const char* name;

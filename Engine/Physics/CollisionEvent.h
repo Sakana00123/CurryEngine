@@ -4,9 +4,8 @@
 class GameObject;
 class Collider;
 
-// 衝突イベントの情報を格納する構造体
 
-/** @brief ContactPoint を表す構造体です。 */
+/** @brief 接触点の情報 を格納する構造体 */
 struct ContactPoint
 {
 	Vector3 point; // 接触点の位置
@@ -17,7 +16,7 @@ struct ContactPoint
 };
 
 
-/** @brief CollisionInfo を表す構造体です。 */
+/** @brief 衝突イベントの情報を格納する構造体 */
 struct CollisionInfo
 {
 	GameObject* self; // 自身のGameObject
@@ -29,8 +28,7 @@ struct CollisionInfo
 	Vector3 impulse; // 衝突を解決するために互いのコライダに加えられた合計の衝撃量（ベクトル）
 };
 
-// トリガーイベントの情報を格納する構造体
-/** @brief TriggerInfo を表す構造体です。 */
+/** @brief トリガーイベントの情報を格納する構造体 */
 struct TriggerInfo
 {
 	GameObject* self; // 自身のGameObject
@@ -39,17 +37,21 @@ struct TriggerInfo
 	Collider* otherCollider; // トリガー相手のコライダー
 };
 
-// 衝突イベントのコールバックを処理するインターフェースクラス
-/** @brief ICollisionEventCallback を表すクラスです。 */
+/** @brief キャラクターコントローラーの衝突イベントの情報を格納する構造体 */
+struct ControllerColliderHitInfo
+{
+	GameObject* self; // 自身のGameObject
+	GameObject* other; // 衝突相手のGameObject
+	Collider* otherCollider; // 衝突相手のコライダー
+	Vector3 point; // 衝突点の位置
+	Vector3 normal; // 衝突面の法線
+};
+
+/** @brief 衝突イベントのコールバックを処理するインターフェースクラス */
 class ICollisionEventCallback
 {
 	C_REFLECT(ICollisionEventCallback)
 public:
-	/**
-	 * @brief ICollisionEventCallback を破棄します。
-	 */
-	virtual ~ICollisionEventCallback() = default;
-
 	/**
 	 * @brief 衝突イベントのコールバック関数
 	 * @param collisionInfo 衝突イベントの情報を格納する構造体への参照
@@ -67,16 +69,11 @@ public:
 	virtual void OnCollisionExit(const CollisionInfo& collisionInfo) {}
 };
 
-// トリガーイベントのコールバックを処理するインターフェースクラス
-/** @brief ITriggerEventCallback を表すクラスです。 */
+/** @brief トリガーイベントのコールバックを処理するインターフェースクラス */
 class ITriggerEventCallback
 {
 	C_REFLECT(ITriggerEventCallback)
 public:
-	/**
-	 * @brief ITriggerEventCallback を破棄します。
-	 */
-	virtual ~ITriggerEventCallback() = default;
 
 	/**
 	 * @brief トリガーイベントのコールバック関数
@@ -95,4 +92,16 @@ public:
 	 * @param triggerInfo トリガーイベントの情報を格納する構造体への参照
 	 */
 	virtual void OnTriggerExit(const TriggerInfo& triggerInfo) {}
+};
+
+/** @brief キャラクターコントローラーの衝突イベントのコールバックを処理するインターフェースクラス */
+class IControllerColliderHitEventCallback
+{
+	C_REFLECT(IControllerColliderHitEventCallback)
+public:
+	/**
+	 * @brief キャラクターコントローラーの衝突イベントのコールバック関数
+	 * @param hitInfo キャラクターコントローラーの衝突イベントの情報を格納する構造体への参照
+	 */
+	virtual void OnControllerColliderHit(const ControllerColliderHitInfo& hitInfo) {}
 };

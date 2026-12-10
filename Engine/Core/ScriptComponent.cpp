@@ -73,6 +73,15 @@ void ScriptComponent::OnTriggerExit(const TriggerInfo& info)
     }
 }
 
+void ScriptComponent::OnControllerColliderHit(const ControllerColliderHitInfo& hitInfo)
+{
+    if (m_gcHandle)
+    {
+        // キャラクターコントローラーの衝突イベントを C# スクリプトに通知
+		ScriptSystem::OnControllerColliderHitScript(m_gcHandle, hitInfo);
+    }
+}
+
 void ScriptComponent::Initialize()
 {
     if (scriptName.empty()) return; // スクリプト名が空の場合は何もしない

@@ -206,4 +206,17 @@ public class Enemy : Behaviour
         Destroy(gameObject, 4f);
     }
 
+    public override void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        var other = GetGameObjectById(hit.otherOwnerId) ?? throw new InvalidOperationException($"GameObject with ID {hit.otherOwnerId} not found.");
+
+        if (other.TryGetComponent<Projectile>(out Projectile projectile))
+        {
+            // 弾丸に接触した場合の処理
+            Debug.Log($"Enemy collided with projectile. Dealing {projectile.Damage} damage.");
+            TakeDamage(projectile.Damage);
+            Destroy(projectile); // 弾丸を破壊する
+        }
+    }
+
 }

@@ -26,6 +26,8 @@ public abstract class Behaviour : Component
     public virtual void OnTriggerStay(Trigger trigger) { }
     public virtual void OnTriggerExit(Trigger trigger) { }
 
+    public virtual void OnControllerColliderHit(ControllerColliderHit hit) { }
+
     // ----- C#側でのエンティティ管理 -----
 
     /// <summary>

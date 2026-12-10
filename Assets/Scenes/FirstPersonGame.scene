@@ -1,7 +1,7 @@
 {
     "editorCamera": {
         "aspect": 1.7777777910232544,
-        "distance": 14.500004768371582,
+        "distance": 1.299999713897705,
         "farZ": 1000.0,
         "fieldOfView": 60.0,
         "maxAngleX": 70.0,
@@ -10,16 +10,16 @@
         "minDistance": 0.10000000149011612,
         "nearZ": 0.10000000149011612,
         "position": [
-            2.3977606296539307,
-            -1.1384015083312988,
-            -7.400667667388916
+            0.21052047610282898,
+            1.3044484853744507,
+            -1.4922994375228882
         ],
         "rotateSpeed": 3.0,
         "rotation": [
-            7.067766273394227e-05,
-            0.9927199482917786,
-            -0.12044385820627213,
-            0.000589531846344471
+            0.0003198531048838049,
+            -0.9964196681976318,
+            0.08445944637060165,
+            0.003758650040253997
         ],
         "speed": 3.0
     },
@@ -77,6 +77,108 @@
             "parent": "9878914104694886214",
             "parentId": "0",
             "priority": 0,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "2271957114825032522",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "autoFit": false,
+                    "center": [
+                        0.0,
+                        1.0,
+                        0.0
+                    ],
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "height": 0.5,
+                    "id": "13818248555110365838",
+                    "isTrigger": true,
+                    "material": 0,
+                    "name": "CapsuleCollider",
+                    "priority": 1000,
+                    "radius": 0.4000000059604645,
+                    "type": "CapsuleCollider"
+                }
+            ],
+            "id": "336262292177051324",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "Collision",
+            "parent": "17485635321023068941",
+            "parentId": "0",
+            "priority": 1000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "12622093315036869835",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        5.7220458984375e-06,
+                        1.430511474609375e-06,
+                        0.5
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "type": "Transform"
+                }
+            ],
+            "id": "3412499355667828146",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "LaunchPoint",
+            "parent": "36926666943599132",
+            "parentId": "0",
+            "priority": 2000,
             "version": 1
         },
         {
@@ -195,7 +297,7 @@
             "name": "Image",
             "parent": "7087144494191658523",
             "parentId": "0",
-            "priority": 1000,
+            "priority": 3000,
             "version": 1
         },
         {
@@ -237,7 +339,7 @@
             "name": "Neck",
             "parent": "837495356795042458",
             "parentId": "0",
-            "priority": 2000,
+            "priority": 4000,
             "version": 1
         },
         {
@@ -361,7 +463,7 @@
             "name": "Drone_1",
             "parent": "0",
             "parentId": "0",
-            "priority": 3000,
+            "priority": 5000,
             "version": 1
         },
         {
@@ -418,7 +520,7 @@
             "name": "Point Light",
             "parent": "0",
             "parentId": "0",
-            "priority": 4000,
+            "priority": 6000,
             "version": 1
         },
         {
@@ -497,7 +599,7 @@
             "name": "PBRCharacter",
             "parent": "0",
             "parentId": "0",
-            "priority": 5000,
+            "priority": 7000,
             "version": 1
         },
         {
@@ -588,7 +690,7 @@
             "name": "Stage2 (2)",
             "parent": "0",
             "parentId": "0",
-            "priority": 6000,
+            "priority": 8000,
             "version": 1
         },
         {
@@ -638,7 +740,7 @@
             "name": "Laser",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 7000,
+            "priority": 9000,
             "version": 1
         },
         {
@@ -690,7 +792,7 @@
             "name": "Foot",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 8000,
+            "priority": 10000,
             "version": 1
         },
         {
@@ -808,7 +910,7 @@
             "name": "Cube",
             "parent": "0",
             "parentId": "0",
-            "priority": 9000,
+            "priority": 11000,
             "version": 1
         },
         {
@@ -926,7 +1028,7 @@
             "name": "Cube (1)",
             "parent": "0",
             "parentId": "0",
-            "priority": 10000,
+            "priority": 12000,
             "version": 1
         },
         {
@@ -1048,7 +1150,7 @@
             "name": "Cube (2)",
             "parent": "0",
             "parentId": "0",
-            "priority": 11000,
+            "priority": 13000,
             "version": 1
         },
         {
@@ -1161,8 +1263,10 @@
                         "acceleration": 5,
                         "gravity": 9.81,
                         "jumpForce": 60,
+                        "launchPoint": null,
                         "maxJumpCount": 2,
                         "neck": "Component(objectId: 2693130921539441255, ownerId: 9878914104694886214)",
+                        "projectilePrefab": "",
                         "speed": 0
                     },
                     "id": "7556211072989101812",
@@ -1196,7 +1300,7 @@
             "name": "Player",
             "parent": "0",
             "parentId": "0",
-            "priority": 12000,
+            "priority": 14000,
             "version": 1
         },
         {
@@ -1296,8 +1400,10 @@
                         "acceleration": 5,
                         "gravity": 36,
                         "jumpForce": 10,
+                        "launchPoint": "Component(objectId: 12622093315036869835, ownerId: 3412499355667828146)",
                         "maxJumpCount": 2,
                         "neck": "Component(objectId: 7957911005957983817, ownerId: 1462729003170540662)",
+                        "projectilePrefab": "9f49811dd9916b14346c93f48fd8ddd3",
                         "speed": 0
                     },
                     "id": "15019491610927836080",
@@ -1320,12 +1426,12 @@
                 }
             ],
             "id": "17684748893237419477",
-            "isDefaultOpenOnHierarchy": false,
+            "isDefaultOpenOnHierarchy": true,
             "layer": 4,
             "name": "Player (1)",
             "parent": "0",
             "parentId": "0",
-            "priority": 13000,
+            "priority": 15000,
             "version": 1
         },
         {
@@ -1462,7 +1568,7 @@
             "name": "Jammo",
             "parent": "0",
             "parentId": "0",
-            "priority": 14000,
+            "priority": 16000,
             "version": 1
         },
         {
@@ -1571,7 +1677,7 @@
             "name": "AttackCollider",
             "parent": "837495356795042458",
             "parentId": "0",
-            "priority": 15000,
+            "priority": 17000,
             "version": 1
         },
         {
@@ -1703,7 +1809,7 @@
             "name": "Mixamo",
             "parent": "0",
             "parentId": "0",
-            "priority": 16000,
+            "priority": 18000,
             "version": 1
         },
         {
@@ -1831,12 +1937,164 @@
                 }
             ],
             "id": "17485635321023068941",
-            "isDefaultOpenOnHierarchy": true,
+            "isDefaultOpenOnHierarchy": false,
             "layer": 9,
             "name": "Enemy",
             "parent": "0",
             "parentId": "0",
-            "priority": 17000,
+            "priority": 19000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "12540643374547308996",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        -0.4179971218109131,
+                        0.5,
+                        -3.5350027084350586
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.009999999776482582,
+                        0.009999999776482582,
+                        0.009999999776482582
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "animationEnable": true,
+                    "blendEnable": true,
+                    "enableShadow": true,
+                    "enabledSelf": true,
+                    "filePath": ".\\TestAssets\\Enemy\\Enemy.gltf",
+                    "id": "8228692623159404362",
+                    "material": {
+                        "blendState": 5,
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/gltf_model_ps.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "materialTextures[0]": ""
+                            },
+                            "1": {
+                                "materialTextures[1]": ""
+                            },
+                            "2": {
+                                "materialTextures[2]": ""
+                            },
+                            "3": {
+                                "materialTextures[3]": ""
+                            },
+                            "4": {
+                                "materialTextures[4]": ""
+                            }
+                        }
+                    },
+                    "name": "GltfModelRenderer",
+                    "priority": 1000,
+                    "staticBatching": false,
+                    "type": "GltfModelRenderer"
+                },
+                {
+                    "controllerAssetId": "481af9b68c1c41af85e239c248ce8336",
+                    "enabledSelf": true,
+                    "id": "15300457382721716597",
+                    "name": "Animator",
+                    "priority": 2000,
+                    "targetModelRendererId": "8228692623159404362",
+                    "type": "Animator"
+                },
+                {
+                    "enabledSelf": true,
+                    "fields": {
+                        "attackCooldown": 3,
+                        "attackDamage": 10,
+                        "chaseDistance": 30,
+                        "gravity": 720,
+                        "health": 100,
+                        "ignoreMoveY": true,
+                        "knockbackForce": 500,
+                        "playerObject": "GameObject(objectId: 17684748893237419477)",
+                        "speed": 3,
+                        "stopDistance": 3
+                    },
+                    "id": "9121765905571256264",
+                    "name": "ScriptComponent",
+                    "priority": 3000,
+                    "scriptName": "Enemy",
+                    "type": "ScriptComponent"
+                },
+                {
+                    "enabledSelf": true,
+                    "filePath": ".\\TestAssets\\Sounds\\SE\\shot.wav\u0000",
+                    "id": "5372232725067588330",
+                    "loop": false,
+                    "name": "AudioSource",
+                    "playOnStart": false,
+                    "priority": 4000,
+                    "soundType": 1,
+                    "type": "AudioSource",
+                    "use3DAudio": false,
+                    "volume": 0.5249999761581421
+                },
+                {
+                    "autoFit": false,
+                    "center": [
+                        0.0,
+                        0.8999999761581421,
+                        0.0
+                    ],
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "height": 0.5,
+                    "id": "13767736170302770403",
+                    "isTrigger": false,
+                    "material": 0,
+                    "name": "CapsuleCollider",
+                    "priority": 5000,
+                    "radius": 0.4000000059604645,
+                    "type": "CapsuleCollider"
+                },
+                {
+                    "constraints": 56,
+                    "enabledSelf": true,
+                    "id": "3003712492544553173",
+                    "isKinematic": false,
+                    "mass": 1.0,
+                    "name": "Rigidbody",
+                    "priority": 6000,
+                    "sleepThreshold": 0.004999999888241291,
+                    "type": "Rigidbody",
+                    "useCCD": false,
+                    "useGravity": true
+                }
+            ],
+            "id": "3905797092617300298",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 9,
+            "name": "Enemy (1)",
+            "parent": "0",
+            "parentId": "0",
+            "priority": 20000,
             "version": 1
         },
         {
@@ -1878,7 +2136,7 @@
             "name": "CameraFocusTarget",
             "parent": "4984317925886415417",
             "parentId": "0",
-            "priority": 18000,
+            "priority": 21000,
             "version": 1
         },
         {
@@ -1997,7 +2255,7 @@
             "name": "PlayerHPBar",
             "parent": "7087144494191658523",
             "parentId": "0",
-            "priority": 19000,
+            "priority": 22000,
             "version": 1
         },
         {
@@ -2111,7 +2369,7 @@
             "name": "box",
             "parent": "0",
             "parentId": "0",
-            "priority": 20000,
+            "priority": 23000,
             "version": 1
         },
         {
@@ -2191,7 +2449,7 @@
             "name": "Canvas",
             "parent": "0",
             "parentId": "0",
-            "priority": 21000,
+            "priority": 24000,
             "version": 1
         },
         {
@@ -2240,7 +2498,7 @@
             "name": "EventSystem",
             "parent": "0",
             "parentId": "0",
-            "priority": 22000,
+            "priority": 25000,
             "version": 1
         },
         {
@@ -2295,7 +2553,7 @@
             "name": "Directional Light",
             "parent": "0",
             "parentId": "0",
-            "priority": 23000,
+            "priority": 26000,
             "version": 1
         },
         {
@@ -2396,7 +2654,7 @@
             "name": "Ground",
             "parent": "0",
             "parentId": "0",
-            "priority": 24000,
+            "priority": 27000,
             "version": 1
         },
         {
@@ -2518,7 +2776,7 @@
             "name": "PlayerBall",
             "parent": "0",
             "parentId": "0",
-            "priority": 25000,
+            "priority": 28000,
             "version": 1
         },
         {
@@ -2573,7 +2831,7 @@
             "name": "EnemySpawner",
             "parent": "0",
             "parentId": "0",
-            "priority": 26000,
+            "priority": 29000,
             "version": 1
         },
         {
@@ -2628,7 +2886,7 @@
             "name": "ObjectSpawner",
             "parent": "0",
             "parentId": "0",
-            "priority": 27000,
+            "priority": 30000,
             "version": 1
         },
         {
@@ -2665,12 +2923,12 @@
                 }
             ],
             "id": "1462729003170540662",
-            "isDefaultOpenOnHierarchy": true,
+            "isDefaultOpenOnHierarchy": false,
             "layer": 0,
             "name": "Neck (1)",
             "parent": "17684748893237419477",
             "parentId": "0",
-            "priority": 28000,
+            "priority": 31000,
             "version": 1
         },
         {
@@ -2724,7 +2982,108 @@
             "name": "MainCamera (1)",
             "parent": "1462729003170540662",
             "parentId": "0",
-            "priority": 29000,
+            "priority": 32000,
+            "version": 1
+        },
+        {
+            "activeSelf": true,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "14779755961492692448",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        0.0,
+                        130.0,
+                        100.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        20.0,
+                        20.0,
+                        50.0
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "enabledSelf": true,
+                    "id": "7393974743366552406",
+                    "material": {
+                        "blendState": 5,
+                        "cbuffers": {
+                            "1": {
+                                "materialColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/geometric_primitive_ps.cso",
+                            "1": "./Assets/Shaders/geometric_primitive_vs.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "texture0": ""
+                            }
+                        }
+                    },
+                    "name": "PrimitiveRenderer",
+                    "priority": 1000,
+                    "shape": 0,
+                    "type": "PrimitiveRenderer"
+                },
+                {
+                    "autoFit": true,
+                    "center": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "id": "16555718171295474363",
+                    "isTrigger": false,
+                    "material": 0,
+                    "name": "BoxCollider",
+                    "priority": 2000,
+                    "size": [
+                        0.19999998807907104,
+                        0.19999998807907104,
+                        0.5
+                    ],
+                    "type": "BoxCollider"
+                }
+            ],
+            "id": "36926666943599132",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "Gun",
+            "parent": "17684748893237419477",
+            "parentId": "0",
+            "priority": 33000,
             "version": 1
         },
         {
@@ -2833,7 +3192,128 @@
             "name": "AttackCollider (1)",
             "parent": "17684748893237419477",
             "parentId": "0",
-            "priority": 30000,
+            "priority": 34000,
+            "version": 1
+        },
+        {
+            "activeSelf": false,
+            "components": [
+                {
+                    "coordinateSystem": 0,
+                    "enabledSelf": true,
+                    "id": "783686498766611115",
+                    "m_eulerAngles": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "name": "Transform",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "priority": 0,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.10000000149011612,
+                        0.10000000149011612,
+                        0.10000000149011612
+                    ],
+                    "type": "Transform"
+                },
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "enabledSelf": true,
+                    "id": "11825055778167271320",
+                    "material": {
+                        "blendState": 5,
+                        "cbuffers": {
+                            "1": {
+                                "materialColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        "depthStencilState": 4,
+                        "rasterizerState": 6,
+                        "shaders": {
+                            "0": "./Assets/Shaders/geometric_primitive_ps.cso",
+                            "1": "./Assets/Shaders/geometric_primitive_vs.cso"
+                        },
+                        "textures": {
+                            "0": {
+                                "texture0": ""
+                            }
+                        }
+                    },
+                    "name": "PrimitiveRenderer",
+                    "priority": 1000,
+                    "shape": 2,
+                    "type": "PrimitiveRenderer"
+                },
+                {
+                    "autoFit": true,
+                    "center": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "contactOffset": 0.019999999552965164,
+                    "enabledSelf": true,
+                    "id": "15132986977227136615",
+                    "isTrigger": false,
+                    "material": 0,
+                    "name": "SphereCollider",
+                    "priority": 2000,
+                    "radius": 0.10000000149011612,
+                    "type": "SphereCollider"
+                },
+                {
+                    "constraints": 0,
+                    "enabledSelf": true,
+                    "id": "13547165246954512079",
+                    "isKinematic": false,
+                    "mass": 0.009999999776482582,
+                    "name": "Rigidbody",
+                    "priority": 3000,
+                    "sleepThreshold": 0.004999999888241291,
+                    "type": "Rigidbody",
+                    "useCCD": true,
+                    "useGravity": true
+                },
+                {
+                    "enabledSelf": true,
+                    "fields": {
+                        "damage": 10
+                    },
+                    "id": "16525487085893654264",
+                    "name": "ScriptComponent",
+                    "priority": 4000,
+                    "scriptName": "Projectile",
+                    "type": "ScriptComponent"
+                }
+            ],
+            "id": "17835494924261252601",
+            "isDefaultOpenOnHierarchy": true,
+            "layer": 0,
+            "name": "Projectile",
+            "parent": "0",
+            "parentId": "0",
+            "priority": 35000,
             "version": 1
         }
     ]

@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 namespace CurryEngine.Runtime.Native;
 
 /// <summary>
-/// 衝突情報を表すデータ転送オブジェクト (Data Transfer Object)。
+/// 衝突情報を表すデータ転送オブジェクト
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct ContactDto
@@ -18,7 +18,7 @@ public unsafe struct ContactDto
 }
 
 /// <summary>
-/// 衝突情報を表すデータ転送オブジェクト (Data Transfer Object)。
+/// 衝突情報を表すデータ転送オブジェクト
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct CollisionInfoDto
@@ -33,7 +33,7 @@ public unsafe struct CollisionInfoDto
 }
 
 /// <summary>
-/// トリガー情報を表すデータ転送オブジェクト (Data Transfer Object)。
+/// トリガー情報を表すデータ転送オブジェクト
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public struct TriggerInfoDto
@@ -42,4 +42,17 @@ public struct TriggerInfoDto
     public ulong selfColliderId;
     public ulong otherId;
     public ulong otherColliderId;
+}
+
+/// <summary>
+/// コントローラーの衝突情報を表すデータ転送オブジェクト
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+public struct ControllerColliderHitInfoDto
+{
+    public ulong selfId;
+    public ulong otherId;
+    public ulong otherColliderId;
+    public float pointX, pointY, pointZ;
+    public float normalX, normalY, normalZ;
 }

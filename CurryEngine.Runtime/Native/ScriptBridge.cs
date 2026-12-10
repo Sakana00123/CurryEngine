@@ -425,6 +425,24 @@ public static unsafe class ScriptBridge
         }
     }
 
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
+    public static void OnControllerColliderHitScript(void* gcHandle, ControllerColliderHitInfoDto* dto)
+    {
+        try
+        {
+            var instance = Unwrap(gcHandle);
+            var methods = BehaviourMethodCache.Get(instance.GetType());
+            if (methods.OnControllerColliderHit == null) return;
+            var hitInfo = CollisionConverter.ToControllerColliderHit(dto);
+            var parameters = new object[] { hitInfo };
+            methods.OnControllerColliderHit.Invoke(instance, parameters);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"OnControllerColliderHitScript 例外: {ex}");
+        }
+    }
+
     // ---- ユーティリティ ----
 
     private static object Unwrap(void* gcHandle)

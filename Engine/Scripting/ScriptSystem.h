@@ -113,6 +113,10 @@ public:
 	 */
 	static void OnTriggerExitScript(void* gcHandle, const TriggerInfo& info);
 
+	/**
+	 * @brief ControllerColliderHitScript イベントを処理します。
+	 */
+	static void OnControllerColliderHitScript(void* gcHandle, const ControllerColliderHitInfo& hitInfo);
 
 	// ----- その他のAPI -----
 

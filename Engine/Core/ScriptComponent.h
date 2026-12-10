@@ -3,7 +3,7 @@
 #include "Engine/Physics/CollisionEvent.h"
 
 /** @brief ScriptComponent を表すクラスです。 */
-class ScriptComponent : public Component, public ICollisionEventCallback, public ITriggerEventCallback
+class ScriptComponent : public Component, public ICollisionEventCallback, public ITriggerEventCallback, public IControllerColliderHitEventCallback
 {
 	C_REFLECT(ScriptComponent)
 public:
@@ -31,6 +31,8 @@ public:
 	void OnTriggerStay(const TriggerInfo& info) override;
 	/** @brief トリガーコールバック。*/
 	void OnTriggerExit(const TriggerInfo& info) override;
+	/** @brief キャラクターコントローラーの衝突コールバック。*/
+	void OnControllerColliderHit(const ControllerColliderHitInfo& hitInfo) override;
 
 
 	/**

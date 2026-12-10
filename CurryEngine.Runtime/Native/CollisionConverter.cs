@@ -43,4 +43,17 @@ internal static unsafe class CollisionConverter
 
         return trigger;
     }
+
+    public static ControllerColliderHit ToControllerColliderHit(ControllerColliderHitInfoDto* dto)
+    {
+        var hit = new ControllerColliderHit
+        {
+            thisOwnerId = dto->selfId,
+            otherOwnerId = dto->otherId,
+            otherColliderId = dto->otherColliderId,
+            point = new Vector3(dto->pointX, dto->pointY, dto->pointZ),
+            normal = new Vector3(dto->normalX, dto->normalY, dto->normalZ)
+        };
+        return hit;
+    }
 }
